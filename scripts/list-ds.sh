@@ -1,3 +1,7 @@
 #!/bin/bash
 
-zowe zos-files list all-members "Z71183.CBL"
+set -a
+source "$(dirname "$0")/../.env"
+set +a
+
+zowe zos-files list data-set $ZOWE_USER
