@@ -1,7 +1,7 @@
 #!/bin/bash
 
 set -a
-source "$(dirname "$0")/.env"
+source "$(dirname "$0")/../.env"
 set +a
 
 #The different sets that we need:
@@ -17,19 +17,6 @@ DSETH="$ZOWE_USER.UCETH.CSV"
 DSIND="$ZOWE_USER.UCIND.CSV"
 DSRAC="$ZOWE_USER.UCRAC.CSV"
 DSSEX="$ZOWE_USER.UCSEX.CSV"
-
-#The spinner
-spinner() {
-    local pid=$1
-    local frames='.*oO080Oo*'
-    local i=0
-    echo "Running job"
-    while kill -0 "$pid" 2>/dev/null; do
-        printf "\r%s" "${frames:i++%${#frames}:1}"
-        sleep 0.05
-    done
-    printf "\r  Job finished.        \n"
-}
 
 echo "Populate the unemployment claims files? (y/n)"
 read ans

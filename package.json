@@ -1,8 +1,11 @@
 {
+    "name": "cobol-examples",
     "scripts": {
-        "commit-all": "bash commit_all.sh",
-        "list-ds": "bash zowe_list.sh",
-        "covid": "bash covid.sh",
-        "claims-populate": "bash claims-populate.sh"
+        "commit-all": "bash scripts/commit-all.sh",
+        "list-all-ds": "bash scripts/list-ds.sh",
+        "view-ds": "bash scripts/view-ds.sh",
+        "covid-populate": "bash scripts/covid-populate.sh",
+        "covid-run": "bash scripts/covid-run.sh",
+        "claims-populate": "bash scripts/claims-populate.sh"
     }
 }
