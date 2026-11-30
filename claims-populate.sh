@@ -42,17 +42,17 @@ if [ "$ans" = "y" ]; then
     #zowe zos-files delete data-set -f "$DSRAC"
     #zowe zos-files delete data-set -f "$DSSEX"
 
-    zowe zos-files create data-set-sequential "$DSAGE" --record-format FB --record-length 150 --block-size 30000 --size 10TRK
-    #zowe zos-files create data-set-sequential "$DSETH" --record-format FB --record-length 150 --block-size 30000 --size 10TRK
-    #zowe zos-files create data-set-sequential "$DSIND" --record-format FB --record-length 150 --block-size 30000 --size 10TRK
-    #zowe zos-files create data-set-sequential "$DSRAC" --record-format FB --record-length 150 --block-size 30000 --size 10TRK
-    #zowe zos-files create data-set-sequential "$DSSEX" --record-format FB --record-length 150 --block-size 30000 --size 10TRK
+    zowe zos-files create data-set-sequential "$DSAGE" --record-format FB --record-length 150 --block-size 27900 --size 1TRK
+    zowe zos-files create data-set-sequential "$DSETH" --record-format FB --record-length 150 --block-size 27900 --size 1TRK
+    zowe zos-files create data-set-sequential "$DSIND" --record-format FB --record-length 150 --block-size 27900 --size 1TRK
+    zowe zos-files create data-set-sequential "$DSRAC" --record-format FB --record-length 150 --block-size 27900 --size 1TRK
+    zowe zos-files create data-set-sequential "$DSSEX" --record-format FB --record-length 150 --block-size 27900 --size 1TRK
 
-    #zowe files ul ftds "9_CLAIMS/inputs/claims_by_age.csv" "$DSAGE"
-    #zowe files ul ftds "9_CLAIMS/inputs/claims_by_ethnicity.csv" "$DSETH"
-    #zowe files ul ftds "9_CLAIMS/inputs/claims_by_industry.csv" "$DSIND"
-    #zowe files ul ftds "9_CLAIMS/inputs/claims_by_race.csv" "$DSRAC"
-    #zowe files ul ftds "9_CLAIMS/inputs/claims_by_sex.csv" "$DSSEX"
+    zowe files ul ftds "9_CLAIMS/inputs/claims_by_age.csv" "$DSAGE"
+    zowe files ul ftds "9_CLAIMS/inputs/claims_by_ethnicity.csv" "$DSETH"
+    zowe files ul ftds "9_CLAIMS/inputs/claims_by_industry.csv" "$DSIND"
+    zowe files ul ftds "9_CLAIMS/inputs/claims_by_race.csv" "$DSRAC"
+    zowe files ul ftds "9_CLAIMS/inputs/claims_by_sex.csv" "$DSSEX"
 
 elif [ "$ans" = "n" ]; then
     echo "oh, ok."

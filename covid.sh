@@ -29,8 +29,10 @@ if [ "$ans" = "y" ]; then
     rm 8_COVID/output.txt
     touch 8_COVID/output.txt
     zowe zos-files delete data-set -f "$DS"
-    zowe zos-files create data-set-sequential "$DS" --record-format FB --record-length 150 --block-size 30000 --size 10TRK
+    zowe zos-files create data-set-sequential "$DS" --record-format FB --record-length 150 --block-size 27900 --size 1TRK
     zowe files ul ftds "8_COVID/covidReport.csv" "$DS"
+
+
 
     tmp=$(mktemp)
     zowe zos-jobs submit data-set "$JCL" --wfo --rff jobid --rft string > "$tmp" &
