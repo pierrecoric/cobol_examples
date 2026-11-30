@@ -42,6 +42,7 @@ if [ "$ans" = "y" ]; then
     #zowe zos-files delete data-set -f "$DSRAC"
     #zowe zos-files delete data-set -f "$DSSEX"
 
+    #Track = 56,664 bytes. Block = a block of records. With this block size, two blocks of 186 records of 150 bytes can fit on one track. (which is enough) 
     zowe zos-files create data-set-sequential "$DSAGE" --record-format FB --record-length 150 --block-size 27900 --size 1TRK
     zowe zos-files create data-set-sequential "$DSETH" --record-format FB --record-length 150 --block-size 27900 --size 1TRK
     zowe zos-files create data-set-sequential "$DSIND" --record-format FB --record-length 150 --block-size 27900 --size 1TRK
