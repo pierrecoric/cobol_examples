@@ -1,3 +1,4 @@
 zapp.yaml
 .env
 zowe.config.json
+.DS_Store
