@@ -119,7 +119,7 @@
            STOP RUN.
        
        READ-AGE-RECORD.
-           READ RECORD-BY-AGE
+           READ REPORT-BY-AGE
            AT END MOVE 'Y' TO LAST-RECORD
            END-READ.
        READ-AGE-RECORD-END.
@@ -152,7 +152,7 @@
            MOVE RID(2:STR-LEN - 1)
            TO TEMP-TXT
            COMPUTE RID-FRMT(ENTRY-COUNT)
-           = FUNCTION NUMVAL(ENTRY-COUNT)
+           = FUNCTION NUMVAL(TEMP-TXT)
       *
       *                                                 Format the date.
       *
@@ -160,7 +160,7 @@
            LENGTH(FUNCTION TRIM(RID TRAILING))
            MOVE RID(2:STR-LEN - 1)
            TO TEMP-TXT
-           COMPUTE RID-FRMT(ENTRY-COUNT)
+           COMPUTE DAT-FRMT(ENTRY-COUNT)
            = FUNCTION NUMVAL(TEMP-TXT)
       *
       *                                           Format the categories.

@@ -1,0 +1,4 @@
+ IGZ0152S Invalid character , was found in column 2 in argument-1 for function NUMVAL in program UCCMPL at displacement
+           X'0A80'.
+          From compile unit UCCMPL at entry point UCCMPL at compile unit offset +00000A80 at entry offset +00000A80 at
+          address 1B200A80.
