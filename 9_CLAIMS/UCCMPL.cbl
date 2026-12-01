@@ -35,7 +35,7 @@
       * 01  RECORD-BY-GENDER           PIC X(150).
 
        WORKING-STORAGE SECTION.
-      * 
+      *
       *                               Fields to get the raw data by age.
       *                                                      Categories:
       *                                                 RID -> Record ID
@@ -43,7 +43,7 @@
       *                                 INA -> Information not available
       *                                                 CAT-A ->     <22
       *                                                 CAT-B -> 22 - 24
-      *                                                 CAT-C -> 25 - 34 
+      *                                                 CAT-C -> 25 - 34
       *                                                 CAT-D -> 35 - 44
       *                                                 CAT-E -> 45 - 54
       *                                                 CAT-F -> 55 - 59
@@ -83,6 +83,9 @@
        01  ENTRY-INDEX                PIC 9(3).
        01  LAST-RECORD                PIC X VALUE SPACE.
        01  TEMP-TXT                   PIC X(20).
+       01  CLEAN-TXT                  PIC X(20).
+       01  INDEX-CLEAN-TXT            PIC 9(3).
+       01  OUT-POS                    PIC 9(3).
        01  STR-LEN                    PIC 9(3).
       *
       *-----------------------------------------------------------------
@@ -109,15 +112,15 @@
        READ-NEXT-AGE-RECORD-END.
       *
       *                                         Display as test for now.
-      * 
-           PERFORM WRITE-RECORD.
+      *
+      *     PERFORM WRITE-RECORD.
       *
       *                                Close the files and stop the run.
       *
        CLOSE-STOP.
            CLOSE REPORT-BY-AGE.
            STOP RUN.
-       
+
        READ-AGE-RECORD.
            READ REPORT-BY-AGE
            AT END MOVE 'Y' TO LAST-RECORD
@@ -129,8 +132,8 @@
            UNSTRING RECORD-BY-AGE DELIMITED BY '",'
            INTO
            RID
-           DAT 
-           INA 
+           DAT
+           INA
            CAT-A
            CAT-B
            CAT-C
@@ -160,8 +163,22 @@
            LENGTH(FUNCTION TRIM(RID TRAILING))
            MOVE RID(2:STR-LEN - 1)
            TO TEMP-TXT
+      *
+      *                                      Clean the text of the date.
+      *
+           MOVE SPACES TO CLEAN-TXT
+           MOVE 0 TO OUT-POS
+               PERFORM VARYING INDEX-CLEAN-TXT FROM 1 BY 1
+               UNTIL INDEX-CLEAN-TXT > LENGTH OF TEMP-TXT
+                   IF TEMP-TXT(INDEX-CLEAN-TXT:1) NOT EQUAL "/"
+                       ADD 1 TO OUT-POS
+                       MOVE TEMP-TXT(INDEX-CLEAN-TXT:1)
+                       TO CLEAN-TXT(OUT-POS:1)
+                   END-IF
+               END-PERFORM
+      *
            COMPUTE DAT-FRMT(ENTRY-COUNT)
-           = FUNCTION NUMVAL(TEMP-TXT)
+           = FUNCTION NUMVAL(CLEAN-TXT)
       *
       *                                           Format the categories.
       *
@@ -169,6 +186,18 @@
            LENGTH(FUNCTION TRIM(INA TRAILING))
            MOVE INA(2:STR-LEN - 1)
            TO TEMP-TXT
+
+           MOVE SPACES TO CLEAN-TXT
+           MOVE 0 TO OUT-POS
+               PERFORM VARYING INDEX-CLEAN-TXT FROM 1 BY 1
+               UNTIL INDEX-CLEAN-TXT > LENGTH OF TEMP-TXT
+                   IF TEMP-TXT(INDEX-CLEAN-TXT:1) NOT EQUAL ","
+                       ADD 1 TO OUT-POS
+                       MOVE TEMP-TXT(INDEX-CLEAN-TXT:1)
+                       TO CLEAN-TXT(OUT-POS:1)
+                   END-IF
+               END-PERFORM
+
            COMPUTE INA-FRMT(ENTRY-COUNT)
            = FUNCTION NUMVAL(TEMP-TXT)
 
@@ -176,6 +205,18 @@
            LENGTH(FUNCTION TRIM(CAT-A TRAILING))
            MOVE CAT-A(2:STR-LEN - 1)
            TO TEMP-TXT
+
+           MOVE SPACES TO CLEAN-TXT
+           MOVE 0 TO OUT-POS
+               PERFORM VARYING INDEX-CLEAN-TXT FROM 1 BY 1
+               UNTIL INDEX-CLEAN-TXT > LENGTH OF TEMP-TXT
+                   IF TEMP-TXT(INDEX-CLEAN-TXT:1) NOT EQUAL ","
+                       ADD 1 TO OUT-POS
+                       MOVE TEMP-TXT(INDEX-CLEAN-TXT:1)
+                       TO CLEAN-TXT(OUT-POS:1)
+                   END-IF
+               END-PERFORM
+
            COMPUTE CAT-A-FRMT(ENTRY-COUNT)
            = FUNCTION NUMVAL(TEMP-TXT)
 
@@ -183,6 +224,18 @@
            LENGTH(FUNCTION TRIM(CAT-B TRAILING))
            MOVE CAT-B(2:STR-LEN - 1)
            TO TEMP-TXT
+
+           MOVE SPACES TO CLEAN-TXT
+           MOVE 0 TO OUT-POS
+               PERFORM VARYING INDEX-CLEAN-TXT FROM 1 BY 1
+               UNTIL INDEX-CLEAN-TXT > LENGTH OF TEMP-TXT
+                   IF TEMP-TXT(INDEX-CLEAN-TXT:1) NOT EQUAL ","
+                       ADD 1 TO OUT-POS
+                       MOVE TEMP-TXT(INDEX-CLEAN-TXT:1)
+                       TO CLEAN-TXT(OUT-POS:1)
+                   END-IF
+               END-PERFORM
+
            COMPUTE CAT-B-FRMT(ENTRY-COUNT)
            = FUNCTION NUMVAL(TEMP-TXT)
 
@@ -190,6 +243,18 @@
            LENGTH(FUNCTION TRIM(CAT-C TRAILING))
            MOVE CAT-C(2:STR-LEN - 1)
            TO TEMP-TXT
+
+           MOVE SPACES TO CLEAN-TXT
+           MOVE 0 TO OUT-POS
+               PERFORM VARYING INDEX-CLEAN-TXT FROM 1 BY 1
+               UNTIL INDEX-CLEAN-TXT > LENGTH OF TEMP-TXT
+                   IF TEMP-TXT(INDEX-CLEAN-TXT:1) NOT EQUAL ","
+                       ADD 1 TO OUT-POS
+                       MOVE TEMP-TXT(INDEX-CLEAN-TXT:1)
+                       TO CLEAN-TXT(OUT-POS:1)
+                   END-IF
+               END-PERFORM
+
            COMPUTE CAT-C-FRMT(ENTRY-COUNT)
            = FUNCTION NUMVAL(TEMP-TXT)
 
@@ -197,6 +262,18 @@
            LENGTH(FUNCTION TRIM(CAT-D TRAILING))
            MOVE CAT-D(2:STR-LEN - 1)
            TO TEMP-TXT
+
+           MOVE SPACES TO CLEAN-TXT
+           MOVE 0 TO OUT-POS
+               PERFORM VARYING INDEX-CLEAN-TXT FROM 1 BY 1
+               UNTIL INDEX-CLEAN-TXT > LENGTH OF TEMP-TXT
+                   IF TEMP-TXT(INDEX-CLEAN-TXT:1) NOT EQUAL ","
+                       ADD 1 TO OUT-POS
+                       MOVE TEMP-TXT(INDEX-CLEAN-TXT:1)
+                       TO CLEAN-TXT(OUT-POS:1)
+                   END-IF
+               END-PERFORM
+
            COMPUTE CAT-D-FRMT(ENTRY-COUNT)
            = FUNCTION NUMVAL(TEMP-TXT)
 
@@ -204,6 +281,18 @@
            LENGTH(FUNCTION TRIM(CAT-E TRAILING))
            MOVE CAT-E(2:STR-LEN - 1)
            TO TEMP-TXT
+
+           MOVE SPACES TO CLEAN-TXT
+           MOVE 0 TO OUT-POS
+               PERFORM VARYING INDEX-CLEAN-TXT FROM 1 BY 1
+               UNTIL INDEX-CLEAN-TXT > LENGTH OF TEMP-TXT
+                   IF TEMP-TXT(INDEX-CLEAN-TXT:1) NOT EQUAL ","
+                       ADD 1 TO OUT-POS
+                       MOVE TEMP-TXT(INDEX-CLEAN-TXT:1)
+                       TO CLEAN-TXT(OUT-POS:1)
+                   END-IF
+               END-PERFORM
+
            COMPUTE CAT-E-FRMT(ENTRY-COUNT)
            = FUNCTION NUMVAL(TEMP-TXT)
 
@@ -211,6 +300,18 @@
            LENGTH(FUNCTION TRIM(CAT-F TRAILING))
            MOVE CAT-F(2:STR-LEN - 1)
            TO TEMP-TXT
+
+           MOVE SPACES TO CLEAN-TXT
+           MOVE 0 TO OUT-POS
+               PERFORM VARYING INDEX-CLEAN-TXT FROM 1 BY 1
+               UNTIL INDEX-CLEAN-TXT > LENGTH OF TEMP-TXT
+                   IF TEMP-TXT(INDEX-CLEAN-TXT:1) NOT EQUAL ","
+                       ADD 1 TO OUT-POS
+                       MOVE TEMP-TXT(INDEX-CLEAN-TXT:1)
+                       TO CLEAN-TXT(OUT-POS:1)
+                   END-IF
+               END-PERFORM
+
            COMPUTE CAT-F-FRMT(ENTRY-COUNT)
            = FUNCTION NUMVAL(TEMP-TXT)
 
@@ -218,6 +319,18 @@
            LENGTH(FUNCTION TRIM(CAT-G TRAILING))
            MOVE CAT-G(2:STR-LEN - 1)
            TO TEMP-TXT
+
+           MOVE SPACES TO CLEAN-TXT
+           MOVE 0 TO OUT-POS
+               PERFORM VARYING INDEX-CLEAN-TXT FROM 1 BY 1
+               UNTIL INDEX-CLEAN-TXT > LENGTH OF TEMP-TXT
+                   IF TEMP-TXT(INDEX-CLEAN-TXT:1) NOT EQUAL ","
+                       ADD 1 TO OUT-POS
+                       MOVE TEMP-TXT(INDEX-CLEAN-TXT:1)
+                       TO CLEAN-TXT(OUT-POS:1)
+                   END-IF
+               END-PERFORM
+
            COMPUTE CAT-G-FRMT(ENTRY-COUNT)
            = FUNCTION NUMVAL(TEMP-TXT)
 
@@ -225,6 +338,18 @@
            LENGTH(FUNCTION TRIM(CAT-H TRAILING))
            MOVE CAT-H(2:STR-LEN - 1)
            TO TEMP-TXT
+
+           MOVE SPACES TO CLEAN-TXT
+           MOVE 0 TO OUT-POS
+               PERFORM VARYING INDEX-CLEAN-TXT FROM 1 BY 1
+               UNTIL INDEX-CLEAN-TXT > LENGTH OF TEMP-TXT
+                   IF TEMP-TXT(INDEX-CLEAN-TXT:1) NOT EQUAL ","
+                       ADD 1 TO OUT-POS
+                       MOVE TEMP-TXT(INDEX-CLEAN-TXT:1)
+                       TO CLEAN-TXT(OUT-POS:1)
+                   END-IF
+               END-PERFORM
+
            COMPUTE CAT-H-FRMT(ENTRY-COUNT)
            = FUNCTION NUMVAL(TEMP-TXT).
        FORMAT-BY-AGE-TABLE-END.
@@ -258,7 +383,7 @@
            END-PERFORM
            DISPLAY "-------------------------------".
        WRITE-RECORD-END.
-       
+
        RESET-FLAGS-AND-COUNTERS.
            MOVE 0 TO ENTRY-COUNT
            MOVE SPACE TO LAST-RECORD.
