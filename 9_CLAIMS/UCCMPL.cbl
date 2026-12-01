@@ -52,7 +52,7 @@
       *
        01  BY-AGE-TXT.
            05 RID                     PIC X(10).
-           05 DAT                     PIC X(10).
+           05 DAT                     PIC X(11).
            05 INA                     PIC X(8).
            05 CAT-A                   PIC X(8).
            05 CAT-B                   PIC X(8).
@@ -113,7 +113,7 @@
       *
       *                                         Display as test for now.
       *
-      *     PERFORM WRITE-RECORD.
+           PERFORM WRITE-RECORD.
       *
       *                                Close the files and stop the run.
       *
@@ -156,13 +156,17 @@
            TO TEMP-TXT
            COMPUTE RID-FRMT(ENTRY-COUNT)
            = FUNCTION NUMVAL(TEMP-TXT)
+
+
       *
       *                                                 Format the date.
       *
            COMPUTE STR-LEN = FUNCTION
-           LENGTH(FUNCTION TRIM(RID TRAILING))
-           MOVE RID(2:STR-LEN - 1)
+           LENGTH(FUNCTION TRIM(DAT TRAILING))
+           MOVE DAT(2:STR-LEN - 1)
            TO TEMP-TXT
+
+
       *
       *                                      Clean the text of the date.
       *
@@ -176,7 +180,7 @@
                        TO CLEAN-TXT(OUT-POS:1)
                    END-IF
                END-PERFORM
-      *
+
            COMPUTE DAT-FRMT(ENTRY-COUNT)
            = FUNCTION NUMVAL(CLEAN-TXT)
       *
@@ -186,6 +190,8 @@
            LENGTH(FUNCTION TRIM(INA TRAILING))
            MOVE INA(2:STR-LEN - 1)
            TO TEMP-TXT
+
+
 
            MOVE SPACES TO CLEAN-TXT
            MOVE 0 TO OUT-POS
@@ -199,7 +205,7 @@
                END-PERFORM
 
            COMPUTE INA-FRMT(ENTRY-COUNT)
-           = FUNCTION NUMVAL(TEMP-TXT)
+           = FUNCTION NUMVAL(CLEAN-TXT)
 
            COMPUTE STR-LEN = FUNCTION
            LENGTH(FUNCTION TRIM(CAT-A TRAILING))
@@ -218,7 +224,7 @@
                END-PERFORM
 
            COMPUTE CAT-A-FRMT(ENTRY-COUNT)
-           = FUNCTION NUMVAL(TEMP-TXT)
+           = FUNCTION NUMVAL(CLEAN-TXT)
 
            COMPUTE STR-LEN = FUNCTION
            LENGTH(FUNCTION TRIM(CAT-B TRAILING))
@@ -237,7 +243,7 @@
                END-PERFORM
 
            COMPUTE CAT-B-FRMT(ENTRY-COUNT)
-           = FUNCTION NUMVAL(TEMP-TXT)
+           = FUNCTION NUMVAL(CLEAN-TXT)
 
            COMPUTE STR-LEN = FUNCTION
            LENGTH(FUNCTION TRIM(CAT-C TRAILING))
@@ -256,7 +262,7 @@
                END-PERFORM
 
            COMPUTE CAT-C-FRMT(ENTRY-COUNT)
-           = FUNCTION NUMVAL(TEMP-TXT)
+           = FUNCTION NUMVAL(CLEAN-TXT)
 
            COMPUTE STR-LEN = FUNCTION
            LENGTH(FUNCTION TRIM(CAT-D TRAILING))
@@ -275,7 +281,7 @@
                END-PERFORM
 
            COMPUTE CAT-D-FRMT(ENTRY-COUNT)
-           = FUNCTION NUMVAL(TEMP-TXT)
+           = FUNCTION NUMVAL(CLEAN-TXT)
 
            COMPUTE STR-LEN = FUNCTION
            LENGTH(FUNCTION TRIM(CAT-E TRAILING))
@@ -294,7 +300,7 @@
                END-PERFORM
 
            COMPUTE CAT-E-FRMT(ENTRY-COUNT)
-           = FUNCTION NUMVAL(TEMP-TXT)
+           = FUNCTION NUMVAL(CLEAN-TXT)
 
            COMPUTE STR-LEN = FUNCTION
            LENGTH(FUNCTION TRIM(CAT-F TRAILING))
@@ -313,7 +319,7 @@
                END-PERFORM
 
            COMPUTE CAT-F-FRMT(ENTRY-COUNT)
-           = FUNCTION NUMVAL(TEMP-TXT)
+           = FUNCTION NUMVAL(CLEAN-TXT)
 
            COMPUTE STR-LEN = FUNCTION
            LENGTH(FUNCTION TRIM(CAT-G TRAILING))
@@ -332,11 +338,11 @@
                END-PERFORM
 
            COMPUTE CAT-G-FRMT(ENTRY-COUNT)
-           = FUNCTION NUMVAL(TEMP-TXT)
+           = FUNCTION NUMVAL(CLEAN-TXT)
 
            COMPUTE STR-LEN = FUNCTION
            LENGTH(FUNCTION TRIM(CAT-H TRAILING))
-           MOVE CAT-H(2:STR-LEN - 1)
+           MOVE CAT-H(2:STR-LEN - 2)
            TO TEMP-TXT
 
            MOVE SPACES TO CLEAN-TXT
@@ -351,35 +357,37 @@
                END-PERFORM
 
            COMPUTE CAT-H-FRMT(ENTRY-COUNT)
-           = FUNCTION NUMVAL(TEMP-TXT).
+           = FUNCTION NUMVAL(CLEAN-TXT).
        FORMAT-BY-AGE-TABLE-END.
 
        WRITE-RECORD.
            PERFORM VARYING ENTRY-INDEX FROM 1 BY 1
            UNTIL ENTRY-INDEX EQUAL ENTRY-COUNT
            DISPLAY "************"
-           DISPLAY "RECORD ID: "
-           DISPLAY RID-FRMT(ENTRY-INDEX)
-           DISPLAY "DATE: "
-           DISPLAY DAT-FRMT(ENTRY-INDEX)
-           DISPLAY "INA: "
-           DISPLAY INA-FRMT(ENTRY-INDEX)
-           DISPLAY "<22: "
-           DISPLAY CAT-A-FRMT(ENTRY-INDEX)
-           DISPLAY "22 - 24: "
-           DISPLAY CAT-B-FRMT(ENTRY-INDEX)
-           DISPLAY "22 - 24: "
-           DISPLAY CAT-C-FRMT(ENTRY-INDEX)
-           DISPLAY "25 - 34: "
-           DISPLAY CAT-D-FRMT(ENTRY-INDEX)
-           DISPLAY "35 - 44: "
-           DISPLAY CAT-E-FRMT(ENTRY-INDEX)
-           DISPLAY "45 - 54: "
-           DISPLAY CAT-F-FRMT(ENTRY-INDEX)
-           DISPLAY "55 - 64: "
-           DISPLAY CAT-G-FRMT(ENTRY-INDEX)
-           DISPLAY ">= 65: "
-           DISPLAY CAT-H-FRMT(ENTRY-INDEX)
+           DISPLAY
+           "RECORD ID: "
+           RID-FRMT(ENTRY-INDEX)
+           " DATE: "
+           DAT-FRMT(ENTRY-INDEX)
+           DISPLAY
+           "INA: "
+           INA-FRMT(ENTRY-INDEX)
+           " <22: "
+           CAT-A-FRMT(ENTRY-INDEX)
+           " 22 - 24: "
+           CAT-B-FRMT(ENTRY-INDEX)
+           " 22 - 24: "
+           CAT-C-FRMT(ENTRY-INDEX)
+           " 25 - 34: "
+           CAT-D-FRMT(ENTRY-INDEX)
+           " 35 - 44: "
+           CAT-E-FRMT(ENTRY-INDEX)
+           " 45 - 54: "
+           CAT-F-FRMT(ENTRY-INDEX)
+           " 55 - 64: "
+           CAT-G-FRMT(ENTRY-INDEX)
+           " >= 65: "
+           CAT-H-FRMT(ENTRY-INDEX)
            END-PERFORM
            DISPLAY "-------------------------------".
        WRITE-RECORD-END.
