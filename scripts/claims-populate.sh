@@ -25,7 +25,6 @@ LOCIND="9_CLAIMS/inputs/claims_by_industry.csv"
 LOCRAC="9_CLAIMS/inputs/claims_by_race.csv"
 LOCSEX="9_CLAIMS/inputs/claims_by_sex.csv"
 
-
 #Variables to hold the different sets names.
 DSAGE="$ZOWE_USER.UCAGE.CSV"
 DSETH="$ZOWE_USER.UCETH.CSV"
@@ -106,4 +105,3 @@ elif [ "$ans" = "n" ]; then
 else
     printf "invalid input.\n"
 fi
-
