@@ -67,7 +67,7 @@
       *
        01  BY-AGE-TABLE.
            05 FORMATTED-ENTRY OCCURS 200 TIMES.
-               10 RID-FRMT            PIC 9(10).
+               10 RID-FRMT            PIC 9(8).
                10 DAT-FRMT            PIC 9(8).
                10 INA-FRMT            PIC 9(8).
                10 CAT-A-FRMT          PIC 9(8).
@@ -82,11 +82,12 @@
        01  ENTRY-COUNT                PIC 9(3) VALUE 0.
        01  ENTRY-INDEX                PIC 9(3).
        01  LAST-RECORD                PIC X VALUE SPACE.
-       01  TEMP-TXT                   PIC X(20).
-       01  CLEAN-TXT                  PIC X(20).
+       01  TEMP-TXT                   PIC X(15).
+       01  CLEAN-TXT                  PIC X(15).
        01  INDEX-CLEAN-TXT            PIC 9(3).
        01  OUT-POS                    PIC 9(3).
        01  STR-LEN                    PIC 9(3).
+       01  TEEEST                     PIC 9(8).
       *
       *-----------------------------------------------------------------
        PROCEDURE DIVISION.
@@ -150,12 +151,17 @@
       *
       *                                            Format the record ID.
       *
-           COMPUTE STR-LEN = FUNCTION
-           LENGTH(FUNCTION TRIM(RID TRAILING))
-           MOVE RID(2:STR-LEN - 1)
-           TO TEMP-TXT
-           COMPUTE RID-FRMT(ENTRY-COUNT)
-           = FUNCTION NUMVAL(TEMP-TXT)
+      *     COMPUTE STR-LEN = FUNCTION
+      *    LENGTH(FUNCTION TRIM(RID TRAILING))
+      *    MOVE RID(2:STR-LEN - 1)
+      *    TO TEMP-TXT
+      *    COMPUTE RID-FRMT(ENTRY-COUNT)
+      *    = FUNCTION NUMVAL(TEMP-TXT)
+           
+           MOVE SPACES TO CLEAN-TXT
+           MOVE 0 TO OUT-POS
+           CALL "TONUM" USING RID TEEEST
+           DISPLAY TEEEST
 
 
       *

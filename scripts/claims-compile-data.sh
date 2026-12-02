@@ -28,6 +28,6 @@ spinner() {
     rm "$tmp"
 
     echo "Job ID: $jobid"
-    zowe zos-jobs view spool-file-by-id "$jobid" 104 > 9_CLAIMS/output.txt
+    zowe zos-jobs view spool-file-by-id "$jobid" 106 > 9_CLAIMS/output.txt
     cat 9_CLAIMS/output.txt
 
