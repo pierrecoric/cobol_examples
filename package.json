@@ -7,6 +7,7 @@
         "covid-populate": "bash scripts/covid-populate.sh",
         "covid-run": "bash scripts/covid-run.sh",
         "claims-populate": "bash scripts/claims-populate.sh",
-        "claims-compile-data": "bash scripts/claims-compile-data.sh"
+        "claims-compile-data": "bash scripts/claims-compile-data.sh",
+        "claims-fresh-ds": "bash scripts/claims-fresh-ds.sh"
     }
 }
