@@ -83,11 +83,6 @@
        01  ENTRY-INDEX                PIC 9(3).
        01  LAST-RECORD                PIC X VALUE SPACE.
        01  TEMP-TXT                   PIC X(15).
-       01  CLEAN-TXT                  PIC X(15).
-       01  INDEX-CLEAN-TXT            PIC 9(3).
-       01  OUT-POS                    PIC 9(3).
-       01  STR-LEN                    PIC 9(3).
-       01  TEEEST                     PIC 9(8).
       *
       *-----------------------------------------------------------------
        PROCEDURE DIVISION.
@@ -150,220 +145,42 @@
        FORMAT-BY-AGE-TABLE.
       *
       *                                            Format the record ID.
-      *
-      *     COMPUTE STR-LEN = FUNCTION
-      *    LENGTH(FUNCTION TRIM(RID TRAILING))
-      *    MOVE RID(2:STR-LEN - 1)
-      *    TO TEMP-TXT
-      *    COMPUTE RID-FRMT(ENTRY-COUNT)
-      *    = FUNCTION NUMVAL(TEMP-TXT)
-           
-           MOVE SPACES TO CLEAN-TXT
-           MOVE 0 TO OUT-POS
-           CALL "TONUM" USING RID TEEEST
-           DISPLAY TEEEST
-
-
+           MOVE RID TO TEMP-TXT
+           CALL "TONUM" USING TEMP-TXT RID-FRMT(ENTRY-COUNT)
       *
       *                                                 Format the date.
       *
-           COMPUTE STR-LEN = FUNCTION
-           LENGTH(FUNCTION TRIM(DAT TRAILING))
-           MOVE DAT(2:STR-LEN - 1)
-           TO TEMP-TXT
-
-
-      *
-      *                                      Clean the text of the date.
-      *
-           MOVE SPACES TO CLEAN-TXT
-           MOVE 0 TO OUT-POS
-               PERFORM VARYING INDEX-CLEAN-TXT FROM 1 BY 1
-               UNTIL INDEX-CLEAN-TXT > LENGTH OF TEMP-TXT
-                   IF TEMP-TXT(INDEX-CLEAN-TXT:1) NOT EQUAL "/"
-                       ADD 1 TO OUT-POS
-                       MOVE TEMP-TXT(INDEX-CLEAN-TXT:1)
-                       TO CLEAN-TXT(OUT-POS:1)
-                   END-IF
-               END-PERFORM
-
-           COMPUTE DAT-FRMT(ENTRY-COUNT)
-           = FUNCTION NUMVAL(CLEAN-TXT)
+           MOVE DAT TO TEMP-TXT
+           CALL "TONUM" USING TEMP-TXT DAT-FRMT(ENTRY-COUNT)
       *
       *                                           Format the categories.
       *
-           COMPUTE STR-LEN = FUNCTION
-           LENGTH(FUNCTION TRIM(INA TRAILING))
-           MOVE INA(2:STR-LEN - 1)
-           TO TEMP-TXT
+           MOVE INA TO TEMP-TXT
+           CALL "TONUM" USING TEMP-TXT INA-FRMT(ENTRY-COUNT)
 
+           MOVE CAT-A TO TEMP-TXT
+           CALL "TONUM" USING TEMP-TXT CAT-A-FRMT(ENTRY-COUNT)
 
+           MOVE CAT-B TO TEMP-TXT
+           CALL "TONUM" USING TEMP-TXT CAT-B-FRMT(ENTRY-COUNT)
 
-           MOVE SPACES TO CLEAN-TXT
-           MOVE 0 TO OUT-POS
-               PERFORM VARYING INDEX-CLEAN-TXT FROM 1 BY 1
-               UNTIL INDEX-CLEAN-TXT > LENGTH OF TEMP-TXT
-                   IF TEMP-TXT(INDEX-CLEAN-TXT:1) NOT EQUAL ","
-                       ADD 1 TO OUT-POS
-                       MOVE TEMP-TXT(INDEX-CLEAN-TXT:1)
-                       TO CLEAN-TXT(OUT-POS:1)
-                   END-IF
-               END-PERFORM
+           MOVE CAT-C TO TEMP-TXT
+           CALL "TONUM" USING TEMP-TXT CAT-C-FRMT(ENTRY-COUNT)
 
-           COMPUTE INA-FRMT(ENTRY-COUNT)
-           = FUNCTION NUMVAL(CLEAN-TXT)
+           MOVE CAT-D TO TEMP-TXT
+           CALL "TONUM" USING TEMP-TXT CAT-D-FRMT(ENTRY-COUNT)
 
-           COMPUTE STR-LEN = FUNCTION
-           LENGTH(FUNCTION TRIM(CAT-A TRAILING))
-           MOVE CAT-A(2:STR-LEN - 1)
-           TO TEMP-TXT
+           MOVE CAT-E TO TEMP-TXT
+           CALL "TONUM" USING TEMP-TXT CAT-E-FRMT(ENTRY-COUNT)
 
-           MOVE SPACES TO CLEAN-TXT
-           MOVE 0 TO OUT-POS
-               PERFORM VARYING INDEX-CLEAN-TXT FROM 1 BY 1
-               UNTIL INDEX-CLEAN-TXT > LENGTH OF TEMP-TXT
-                   IF TEMP-TXT(INDEX-CLEAN-TXT:1) NOT EQUAL ","
-                       ADD 1 TO OUT-POS
-                       MOVE TEMP-TXT(INDEX-CLEAN-TXT:1)
-                       TO CLEAN-TXT(OUT-POS:1)
-                   END-IF
-               END-PERFORM
+           MOVE CAT-F TO TEMP-TXT
+           CALL "TONUM" USING TEMP-TXT CAT-F-FRMT(ENTRY-COUNT)
 
-           COMPUTE CAT-A-FRMT(ENTRY-COUNT)
-           = FUNCTION NUMVAL(CLEAN-TXT)
+           MOVE CAT-G TO TEMP-TXT
+           CALL "TONUM" USING TEMP-TXT CAT-G-FRMT(ENTRY-COUNT)
 
-           COMPUTE STR-LEN = FUNCTION
-           LENGTH(FUNCTION TRIM(CAT-B TRAILING))
-           MOVE CAT-B(2:STR-LEN - 1)
-           TO TEMP-TXT
-
-           MOVE SPACES TO CLEAN-TXT
-           MOVE 0 TO OUT-POS
-               PERFORM VARYING INDEX-CLEAN-TXT FROM 1 BY 1
-               UNTIL INDEX-CLEAN-TXT > LENGTH OF TEMP-TXT
-                   IF TEMP-TXT(INDEX-CLEAN-TXT:1) NOT EQUAL ","
-                       ADD 1 TO OUT-POS
-                       MOVE TEMP-TXT(INDEX-CLEAN-TXT:1)
-                       TO CLEAN-TXT(OUT-POS:1)
-                   END-IF
-               END-PERFORM
-
-           COMPUTE CAT-B-FRMT(ENTRY-COUNT)
-           = FUNCTION NUMVAL(CLEAN-TXT)
-
-           COMPUTE STR-LEN = FUNCTION
-           LENGTH(FUNCTION TRIM(CAT-C TRAILING))
-           MOVE CAT-C(2:STR-LEN - 1)
-           TO TEMP-TXT
-
-           MOVE SPACES TO CLEAN-TXT
-           MOVE 0 TO OUT-POS
-               PERFORM VARYING INDEX-CLEAN-TXT FROM 1 BY 1
-               UNTIL INDEX-CLEAN-TXT > LENGTH OF TEMP-TXT
-                   IF TEMP-TXT(INDEX-CLEAN-TXT:1) NOT EQUAL ","
-                       ADD 1 TO OUT-POS
-                       MOVE TEMP-TXT(INDEX-CLEAN-TXT:1)
-                       TO CLEAN-TXT(OUT-POS:1)
-                   END-IF
-               END-PERFORM
-
-           COMPUTE CAT-C-FRMT(ENTRY-COUNT)
-           = FUNCTION NUMVAL(CLEAN-TXT)
-
-           COMPUTE STR-LEN = FUNCTION
-           LENGTH(FUNCTION TRIM(CAT-D TRAILING))
-           MOVE CAT-D(2:STR-LEN - 1)
-           TO TEMP-TXT
-
-           MOVE SPACES TO CLEAN-TXT
-           MOVE 0 TO OUT-POS
-               PERFORM VARYING INDEX-CLEAN-TXT FROM 1 BY 1
-               UNTIL INDEX-CLEAN-TXT > LENGTH OF TEMP-TXT
-                   IF TEMP-TXT(INDEX-CLEAN-TXT:1) NOT EQUAL ","
-                       ADD 1 TO OUT-POS
-                       MOVE TEMP-TXT(INDEX-CLEAN-TXT:1)
-                       TO CLEAN-TXT(OUT-POS:1)
-                   END-IF
-               END-PERFORM
-
-           COMPUTE CAT-D-FRMT(ENTRY-COUNT)
-           = FUNCTION NUMVAL(CLEAN-TXT)
-
-           COMPUTE STR-LEN = FUNCTION
-           LENGTH(FUNCTION TRIM(CAT-E TRAILING))
-           MOVE CAT-E(2:STR-LEN - 1)
-           TO TEMP-TXT
-
-           MOVE SPACES TO CLEAN-TXT
-           MOVE 0 TO OUT-POS
-               PERFORM VARYING INDEX-CLEAN-TXT FROM 1 BY 1
-               UNTIL INDEX-CLEAN-TXT > LENGTH OF TEMP-TXT
-                   IF TEMP-TXT(INDEX-CLEAN-TXT:1) NOT EQUAL ","
-                       ADD 1 TO OUT-POS
-                       MOVE TEMP-TXT(INDEX-CLEAN-TXT:1)
-                       TO CLEAN-TXT(OUT-POS:1)
-                   END-IF
-               END-PERFORM
-
-           COMPUTE CAT-E-FRMT(ENTRY-COUNT)
-           = FUNCTION NUMVAL(CLEAN-TXT)
-
-           COMPUTE STR-LEN = FUNCTION
-           LENGTH(FUNCTION TRIM(CAT-F TRAILING))
-           MOVE CAT-F(2:STR-LEN - 1)
-           TO TEMP-TXT
-
-           MOVE SPACES TO CLEAN-TXT
-           MOVE 0 TO OUT-POS
-               PERFORM VARYING INDEX-CLEAN-TXT FROM 1 BY 1
-               UNTIL INDEX-CLEAN-TXT > LENGTH OF TEMP-TXT
-                   IF TEMP-TXT(INDEX-CLEAN-TXT:1) NOT EQUAL ","
-                       ADD 1 TO OUT-POS
-                       MOVE TEMP-TXT(INDEX-CLEAN-TXT:1)
-                       TO CLEAN-TXT(OUT-POS:1)
-                   END-IF
-               END-PERFORM
-
-           COMPUTE CAT-F-FRMT(ENTRY-COUNT)
-           = FUNCTION NUMVAL(CLEAN-TXT)
-
-           COMPUTE STR-LEN = FUNCTION
-           LENGTH(FUNCTION TRIM(CAT-G TRAILING))
-           MOVE CAT-G(2:STR-LEN - 1)
-           TO TEMP-TXT
-
-           MOVE SPACES TO CLEAN-TXT
-           MOVE 0 TO OUT-POS
-               PERFORM VARYING INDEX-CLEAN-TXT FROM 1 BY 1
-               UNTIL INDEX-CLEAN-TXT > LENGTH OF TEMP-TXT
-                   IF TEMP-TXT(INDEX-CLEAN-TXT:1) NOT EQUAL ","
-                       ADD 1 TO OUT-POS
-                       MOVE TEMP-TXT(INDEX-CLEAN-TXT:1)
-                       TO CLEAN-TXT(OUT-POS:1)
-                   END-IF
-               END-PERFORM
-
-           COMPUTE CAT-G-FRMT(ENTRY-COUNT)
-           = FUNCTION NUMVAL(CLEAN-TXT)
-
-           COMPUTE STR-LEN = FUNCTION
-           LENGTH(FUNCTION TRIM(CAT-H TRAILING))
-           MOVE CAT-H(2:STR-LEN - 2)
-           TO TEMP-TXT
-
-           MOVE SPACES TO CLEAN-TXT
-           MOVE 0 TO OUT-POS
-               PERFORM VARYING INDEX-CLEAN-TXT FROM 1 BY 1
-               UNTIL INDEX-CLEAN-TXT > LENGTH OF TEMP-TXT
-                   IF TEMP-TXT(INDEX-CLEAN-TXT:1) NOT EQUAL ","
-                       ADD 1 TO OUT-POS
-                       MOVE TEMP-TXT(INDEX-CLEAN-TXT:1)
-                       TO CLEAN-TXT(OUT-POS:1)
-                   END-IF
-               END-PERFORM
-
-           COMPUTE CAT-H-FRMT(ENTRY-COUNT)
-           = FUNCTION NUMVAL(CLEAN-TXT).
+           MOVE CAT-H TO TEMP-TXT
+           CALL "TONUM" USING TEMP-TXT CAT-H-FRMT(ENTRY-COUNT).
        FORMAT-BY-AGE-TABLE-END.
 
        WRITE-RECORD.
@@ -382,15 +199,15 @@
            CAT-A-FRMT(ENTRY-INDEX)
            " 22 - 24: "
            CAT-B-FRMT(ENTRY-INDEX)
-           " 22 - 24: "
-           CAT-C-FRMT(ENTRY-INDEX)
            " 25 - 34: "
-           CAT-D-FRMT(ENTRY-INDEX)
+           CAT-C-FRMT(ENTRY-INDEX)
            " 35 - 44: "
-           CAT-E-FRMT(ENTRY-INDEX)
+           CAT-D-FRMT(ENTRY-INDEX)
            " 45 - 54: "
+           CAT-E-FRMT(ENTRY-INDEX)
+           " 55 - 59: "
            CAT-F-FRMT(ENTRY-INDEX)
-           " 55 - 64: "
+           " 60 - 64: "
            CAT-G-FRMT(ENTRY-INDEX)
            " >= 65: "
            CAT-H-FRMT(ENTRY-INDEX)
@@ -402,4 +219,3 @@
            MOVE 0 TO ENTRY-COUNT
            MOVE SPACE TO LAST-RECORD.
        RESET-FLAGS-AND-COUNTERS-END.
-
