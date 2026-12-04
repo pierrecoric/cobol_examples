@@ -28,6 +28,7 @@
        01  UC-RECORD.
            05 RID                     PIC 9(8).
            05 DAT                     PIC 9(8).
+      *
        FD REPORT-BY-AGE RECORDING MODE F.
        01  RECORD-BY-AGE              PIC X(150).
 
@@ -102,6 +103,7 @@
        OPEN-FILE.
            OPEN INPUT UNEMPLOYMENT-CLAIMS.
            OPEN INPUT REPORT-BY-AGE.
+           OPEN I-O UNEMPLOYMENT-CLAIMS.
        OPEN-FILE-END.
       *
       *                                       Read the claims by age and
@@ -158,14 +160,17 @@
       *                                            Format the record ID.
            MOVE AGE-RID TO TEMP-TXT
            CALL "TONUM" USING TEMP-TXT AGE-RID-FRMT(ENTRY-COUNT)
-      *
-      *                                                 Format the date.
-      *
+      
            MOVE AGE-DAT TO TEMP-TXT
            CALL "TONUM" USING TEMP-TXT AGE-DAT-FRMT(ENTRY-COUNT)
       *
-      *                                           Format the categories.
+      *                                                        VSAM test
       *
+           MOVE AGE-RID TO RID
+           MOVE AGE-DAT TO DAT
+           WRITE UC-RECORD
+           END-WRITE 
+      
            MOVE AGE-INA TO TEMP-TXT
            CALL "TONUM" USING TEMP-TXT AGE-INA-FRMT(ENTRY-COUNT)
 
