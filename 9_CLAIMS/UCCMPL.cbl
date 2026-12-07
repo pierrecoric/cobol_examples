@@ -18,7 +18,8 @@
            SELECT UNEMPLOYMENT-CLAIMS ASSIGN TO ALLUC
            ORGANIZATION IS INDEXED
            ACCESS MODE IS RANDOM
-           RECORD KEY IS RID.
+           RECORD KEY IS RID
+           FILE STATUS IS WS-FS-UC.
 
       *-----------------------------------------------------------------
        DATA DIVISION.
@@ -45,6 +46,7 @@
       * 01  RECORD-BY-GENDER           PIC X(150).
 
        WORKING-STORAGE SECTION.
+       01  WS-FS-UC                   PIC XX.
       *
       *                               Fields to get the raw data by age.
       *                                                      Categories:
@@ -101,7 +103,6 @@
       *                                                  Open the files.
       *
        OPEN-FILE.
-           OPEN INPUT UNEMPLOYMENT-CLAIMS.
            OPEN INPUT REPORT-BY-AGE.
            OPEN I-O UNEMPLOYMENT-CLAIMS.
        OPEN-FILE-END.
@@ -160,17 +161,17 @@
       *                                            Format the record ID.
            MOVE AGE-RID TO TEMP-TXT
            CALL "TONUM" USING TEMP-TXT AGE-RID-FRMT(ENTRY-COUNT)
-      
+
            MOVE AGE-DAT TO TEMP-TXT
            CALL "TONUM" USING TEMP-TXT AGE-DAT-FRMT(ENTRY-COUNT)
       *
       *                                                        VSAM test
       *
-           MOVE AGE-RID TO RID
-           MOVE AGE-DAT TO DAT
+           MOVE AGE-RID-FRMT(ENTRY-COUNT) TO RID
+           MOVE AGE-DAT-FRMT(ENTRY-COUNT) TO DAT
            WRITE UC-RECORD
-           END-WRITE 
-      
+           END-WRITE
+
            MOVE AGE-INA TO TEMP-TXT
            CALL "TONUM" USING TEMP-TXT AGE-INA-FRMT(ENTRY-COUNT)
 

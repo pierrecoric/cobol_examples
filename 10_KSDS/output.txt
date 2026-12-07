@@ -1,0 +1,56 @@
+ ----- Write the content of A -----
+ 0000 written successfully.
+ 0001 written successfully.
+ 0002 written successfully.
+ 0003 written successfully.
+ 0004 written successfully.
+ 0005 written successfully.
+ ----- Merge the content of B -----
+ 0000 rewritten successfully.
+ 0001 rewritten successfully.
+ 0002 rewritten successfully.
+ 0003 rewritten successfully.
+ 0004 rewritten successfully.
+ 0006 written successfully.
+ ----- Display the working storage -----
+ ************
+ ID: 0000 VALUE: 1454
+ ************
+ ID: 0001 VALUE: 3546
+ ************
+ ID: 0002 VALUE: 7894
+ ************
+ ID: 0003 VALUE: 7855
+ ************
+ ID: 0004 VALUE: 4654
+ ************
+ ID: 0005 VALUE: 5465
+ -------------------------------
+ ************
+ ID: 0000 VALUE: 1444
+ ************
+ ID: 0001 VALUE: 8546
+ ************
+ ID: 0002 VALUE: 7878
+ ************
+ ID: 0003 VALUE: 4895
+ ************
+ ID: 0004 VALUE: 3365
+ ************
+ ID: 0006 VALUE: 7845
+ -------------------------------
+ -----------------------
+ ----- The content -----
+ ID: 0000 Value A: 1454 Value B: 1444
+ ID: 0001 Value A: 3546 Value B: 8546
+ ID: 0002 Value A: 7894 Value B: 7878
+ ID: 0003 Value A: 7855 Value B: 4895
+ ID: 0004 Value A: 4654 Value B: 3365
+ ID: 0005 Value A: 5465 Value B:
+ ID: 0006 Value A:      Value B: 7845
+ ID: 1111 Value A:      Value B:
+ ------------------------------
+ ----- Content at key 003 -----
+ ID: 0003 Value A: 7855 Value B: 4895
+ --------
+ Goodbye!
