@@ -6,6 +6,7 @@
         "view-ds": "bash scripts/view-ds.sh",
         "covid-populate": "bash scripts/covid-populate.sh",
         "covid-run": "bash scripts/covid-run.sh",
+        "ksds-populate": "bash scripts/ksds-populate.sh",
         "claims-populate": "bash scripts/claims-populate.sh",
         "claims-compile-data": "bash scripts/claims-compile-data.sh",
         "claims-fresh-ds": "bash scripts/claims-fresh-ds.sh"
