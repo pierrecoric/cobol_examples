@@ -1,9 +1,13 @@
+      *                                      Program to compile the data
+      *                                     from different csv files and
+      *                                    to merge them into one single 
+      *                                                        database.
       *-----------------------------------------------------------------
        IDENTIFICATION DIVISION.
       *-----------------------------------------------------------------
        PROGRAM-ID. UCCMPL.
        AUTHOR. PIERRE.
-
+      *
       *-----------------------------------------------------------------
        ENVIRONMENT DIVISION.
       *-----------------------------------------------------------------
@@ -20,7 +24,7 @@
            ACCESS MODE IS RANDOM
            RECORD KEY IS R-ID
            FILE STATUS IS WS-FS-UC.
-
+      *
       *-----------------------------------------------------------------
        DATA DIVISION.
       *-----------------------------------------------------------------
@@ -35,76 +39,79 @@
               10 R-ID                 PIC X(8).
               10 R-DATE               PIC X(8).
            05 AGE-REC.
-              10 R-AGE-INA            PIC X(6).
-              10 R-AGE-CAT-A          PIC X(6).
-              10 R-AGE-CAT-B          PIC X(6).
-              10 R-AGE-CAT-C          PIC X(6).
-              10 R-AGE-CAT-D          PIC X(6).
-              10 R-AGE-CAT-E          PIC X(6).
-              10 R-AGE-CAT-F          PIC X(6).
-              10 R-AGE-CAT-G          PIC X(6).
-              10 R-AGE-CAT-H          PIC X(6).
+              10 R-AGE-INA            PIC X(8).
+              10 R-AGE-CAT-A          PIC X(8).
+              10 R-AGE-CAT-B          PIC X(8).
+              10 R-AGE-CAT-C          PIC X(8).
+              10 R-AGE-CAT-D          PIC X(8).
+              10 R-AGE-CAT-E          PIC X(8).
+              10 R-AGE-CAT-F          PIC X(8).
+              10 R-AGE-CAT-G          PIC X(8).
+              10 R-AGE-CAT-H          PIC X(8).
            05 ETH-REC.
-              10 R-ETH-INA            PIC X(6).
-              10 R-ETH-CAT-A          PIC X(6).
-              10 R-ETH-CAT-B          PIC X(6).
+              10 R-ETH-INA            PIC X(8).
+              10 R-ETH-CAT-A          PIC X(8).
+              10 R-ETH-CAT-B          PIC X(8).
            05 IND-REC.
-              10 R-IND-INA            PIC X(6).
-              10 R-IND-CAT-A          PIC X(6).
-              10 R-IND-CAT-B          PIC X(6).
-              10 R-IND-CAT-C          PIC X(6).
-              10 R-IND-CAT-D          PIC X(6).
-              10 R-IND-CAT-E          PIC X(6).
-              10 R-IND-CAT-F          PIC X(6).
-              10 R-IND-CAT-G          PIC X(6).
-              10 R-IND-CAT-H          PIC X(6).
-              10 R-IND-CAT-I          PIC X(6).
-              10 R-IND-CAT-J          PIC X(6).
-              10 R-IND-CAT-K          PIC X(6).
-              10 R-IND-CAT-L          PIC X(6).
-              10 R-IND-CAT-M          PIC X(6).
-              10 R-IND-CAT-N          PIC X(6).
-              10 R-IND-CAT-O          PIC X(6).
-              10 R-IND-CAT-P          PIC X(6).
-              10 R-IND-CAT-Q          PIC X(6).
-              10 R-IND-CAT-R          PIC X(6).
-              10 R-IND-CAT-S          PIC X(6).
-              10 R-IND-CAT-T          PIC X(6).
-              10 R-IND-CAT-U          PIC X(6).
-              10 R-IND-CAT-V          PIC X(6).
+              10 R-IND-INA            PIC X(8).
+              10 R-IND-CAT-A          PIC X(8).
+              10 R-IND-CAT-B          PIC X(8).
+              10 R-IND-CAT-C          PIC X(8).
+              10 R-IND-CAT-D          PIC X(8).
+              10 R-IND-CAT-E          PIC X(8).
+              10 R-IND-CAT-F          PIC X(8).
+              10 R-IND-CAT-G          PIC X(8).
+              10 R-IND-CAT-H          PIC X(8).
+              10 R-IND-CAT-I          PIC X(8).
+              10 R-IND-CAT-J          PIC X(8).
+              10 R-IND-CAT-K          PIC X(8).
+              10 R-IND-CAT-L          PIC X(8).
+              10 R-IND-CAT-M          PIC X(8).
+              10 R-IND-CAT-N          PIC X(8).
+              10 R-IND-CAT-O          PIC X(8).
+              10 R-IND-CAT-P          PIC X(8).
+              10 R-IND-CAT-Q          PIC X(8).
+              10 R-IND-CAT-R          PIC X(8).
+              10 R-IND-CAT-S          PIC X(8).
+              10 R-IND-CAT-T          PIC X(8).
            05 RAC-REC.
-              10 R-RAC-INA            PIC X(6).
-              10 R-RAC-CAT-A          PIC X(6).
-              10 R-RAC-CAT-B          PIC X(6).
-              10 R-RAC-CAT-C          PIC X(6).
-              10 R-RAC-CAT-D          PIC X(6).
-              10 R-RAC-CAT-E          PIC X(6).
+              10 R-RAC-INA            PIC X(8).
+              10 R-RAC-CAT-A          PIC X(8).
+              10 R-RAC-CAT-B          PIC X(8).
+              10 R-RAC-CAT-C          PIC X(8).
+              10 R-RAC-CAT-D          PIC X(8).
+              10 R-RAC-CAT-E          PIC X(8).
            05 GEN-REC.
-              10 R-GEN-INA            PIC X(6).
-              10 R-GEN-M              PIC X(6).
-              10 R-GEN-F              PIC X(6).
+              10 R-GEN-INA            PIC X(8).
+              10 R-GEN-M              PIC X(8).
+              10 R-GEN-F              PIC X(8).
       *
       *                                         File definitions for the
       *                                            different CSV inputs.
       *
        FD REPORT-BY-AGE RECORDING MODE F.
        01  RECORD-BY-AGE              PIC X(150).
-
+      *
        FD REPORT-BY-ETHNICITY RECORDING MODE F.
        01  RECORD-BY-ETHNICITY        PIC X(150).
-
+      *
        FD REPORT-BY-INDUSTRY RECORDING MODE F.
        01  RECORD-BY-INDUSTRY         PIC X(195).
-
+      *
        FD REPORT-BY-RACE RECORDING MODE F.
        01  RECORD-BY-RACE             PIC X(150).
-
+      *
        FD REPORT-BY-GENDER RECORDING MODE F.
        01  RECORD-BY-GENDER           PIC X(150).
-
+      *
        WORKING-STORAGE SECTION.
       *                                             file status variable
        01  WS-FS-UC                   PIC XX.
+      *
+      *-----------------------------------------------------------------
+      *----------FIELDS FOR DATA AS TEXT--------------------------------
+      *-----------------------------------------------------------------
+      *
       *
       *                               Fields to get the raw data by age.
       *
@@ -136,28 +143,26 @@
            05 IND-RID-TXT            PIC X(10).
            05 IND-DAT-TXT            PIC X(11).
            05 IND-INA-TXT            PIC X(8).
-           05 IND-INA-CAT-A          PIC X(8).
-           05 IND-INA-CAT-B          PIC X(8).
-           05 IND-INA-CAT-C          PIC X(8).
-           05 IND-INA-CAT-D          PIC X(8).
-           05 IND-INA-CAT-E          PIC X(8).
-           05 IND-INA-CAT-F          PIC X(8).
-           05 IND-INA-CAT-G          PIC X(8).
-           05 IND-INA-CAT-H          PIC X(8).
-           05 IND-INA-CAT-I          PIC X(8).
-           05 IND-INA-CAT-J          PIC X(8).
-           05 IND-INA-CAT-K          PIC X(8).
-           05 IND-INA-CAT-L          PIC X(8).
-           05 IND-INA-CAT-M          PIC X(8).
-           05 IND-INA-CAT-N          PIC X(8).
-           05 IND-INA-CAT-O          PIC X(8).
-           05 IND-INA-CAT-P          PIC X(8).
-           05 IND-INA-CAT-Q          PIC X(8).
-           05 IND-INA-CAT-R          PIC X(8).
-           05 IND-INA-CAT-S          PIC X(8).
-           05 IND-INA-CAT-T          PIC X(8).
-           05 IND-INA-CAT-U          PIC X(8).
-           05 IND-INA-CAT-V          PIC X(8).
+           05 IND-CAT-A-TXT          PIC X(8).
+           05 IND-CAT-B-TXT          PIC X(8).
+           05 IND-CAT-C-TXT          PIC X(8).
+           05 IND-CAT-D-TXT          PIC X(8).
+           05 IND-CAT-E-TXT          PIC X(8).
+           05 IND-CAT-F-TXT          PIC X(8).
+           05 IND-CAT-G-TXT          PIC X(8).
+           05 IND-CAT-H-TXT          PIC X(8).
+           05 IND-CAT-I-TXT          PIC X(8).
+           05 IND-CAT-J-TXT          PIC X(8).
+           05 IND-CAT-K-TXT          PIC X(8).
+           05 IND-CAT-L-TXT          PIC X(8).
+           05 IND-CAT-M-TXT          PIC X(8).
+           05 IND-CAT-N-TXT          PIC X(8).
+           05 IND-CAT-O-TXT          PIC X(8).
+           05 IND-CAT-P-TXT          PIC X(8).
+           05 IND-CAT-Q-TXT          PIC X(8).
+           05 IND-CAT-R-TXT          PIC X(8).
+           05 IND-CAT-S-TXT          PIC X(8).
+           05 IND-CAT-T-TXT          PIC X(8).
       *
       *                              Fields to get the raw data by race.
       *
@@ -180,21 +185,25 @@
            05 GEN-M-TXT              PIC X(8).
            05 GEN-F-TXT              PIC X(8).
       *
+      *-----------------------------------------------------------------
+      *----------TABLES FOR DATA AS NUMBERS-----------------------------
+      *-----------------------------------------------------------------
+      *
       *                         Fields to get the formatted data by age.
       *
        01  BY-AGE-TABLE.
            05 AGE-FORMATTED-ENTRY OCCURS 200 TIMES.
                10 AGE-RID-FRMT        PIC 9(8).
                10 AGE-DAT-FRMT        PIC 9(8).
-               10 AGE-INA-FRMT        PIC 9(6).
-               10 AGE-CAT-A-FRMT      PIC 9(6).
-               10 AGE-CAT-B-FRMT      PIC 9(6).
-               10 AGE-CAT-C-FRMT      PIC 9(6).
-               10 AGE-CAT-D-FRMT      PIC 9(6).
-               10 AGE-CAT-E-FRMT      PIC 9(6).
-               10 AGE-CAT-F-FRMT      PIC 9(6).
-               10 AGE-CAT-G-FRMT      PIC 9(6).
-               10 AGE-CAT-H-FRMT      PIC 9(6).
+               10 AGE-INA-FRMT        PIC 9(8).
+               10 AGE-CAT-A-FRMT      PIC 9(8).
+               10 AGE-CAT-B-FRMT      PIC 9(8).
+               10 AGE-CAT-C-FRMT      PIC 9(8).
+               10 AGE-CAT-D-FRMT      PIC 9(8).
+               10 AGE-CAT-E-FRMT      PIC 9(8).
+               10 AGE-CAT-F-FRMT      PIC 9(8).
+               10 AGE-CAT-G-FRMT      PIC 9(8).
+               10 AGE-CAT-H-FRMT      PIC 9(8).
       *
       *                   Fields to get the formatted data by ethnicity.
       *
@@ -203,8 +212,8 @@
               10 ETH-RID-FRMT         PIC 9(8).
               10 ETH-DAT-FRMT         PIC 9(8).
               10 ETH-INA-FRMT         PIC 9(8).
-              10 ETH-CAT-A-FRMT       PIC 9(6).
-              10 ETH-CAT-B-FRMT       PIC 9(6).
+              10 ETH-CAT-A-FRMT       PIC 9(8).
+              10 ETH-CAT-B-FRMT       PIC 9(8).
       *
       *                    Fields to get the formatted data by industry.
       *
@@ -212,29 +221,27 @@
            05 IND-FORMATTED-ENTRY OCCURS 200 TIMES.
               10 IND-RID-FRMT         PIC 9(8).
               10 IND-DAT-FRMT         PIC 9(8).
-              10 IND-INA-FRMT         PIC 9(6).
-              10 IND-CAT-A-FRMT       PIC 9(6).
-              10 IND-CAT-B-FRMT       PIC 9(6).
-              10 IND-CAT-C-FRMT       PIC 9(6).
-              10 IND-CAT-D-FRMT       PIC 9(6).
-              10 IND-CAT-E-FRMT       PIC 9(6).
-              10 IND-CAT-F-FRMT       PIC 9(6).
-              10 IND-CAT-G-FRMT       PIC 9(6).
-              10 IND-CAT-H-FRMT       PIC 9(6).
-              10 IND-CAT-I-FRMT       PIC 9(6).
-              10 IND-CAT-J-FRMT       PIC 9(6).
-              10 IND-CAT-K-FRMT       PIC 9(6).
-              10 IND-CAT-L-FRMT       PIC 9(6).
-              10 IND-CAT-M-FRMT       PIC 9(6).
-              10 IND-CAT-N-FRMT       PIC 9(6).
-              10 IND-CAT-O-FRMT       PIC 9(6).
-              10 IND-CAT-P-FRMT       PIC 9(6).
-              10 IND-CAT-Q-FRMT       PIC 9(6).
-              10 IND-CAT-R-FRMT       PIC 9(6).
-              10 IND-CAT-S-FRMT       PIC 9(6).
-              10 IND-CAT-T-FRMT       PIC 9(6).
-              10 IND-CAT-U-FRMT       PIC 9(6).
-              10 IND-CAT-V-FRMT       PIC 9(6).
+              10 IND-INA-FRMT         PIC 9(8).
+              10 IND-CAT-A-FRMT       PIC 9(8).
+              10 IND-CAT-B-FRMT       PIC 9(8).
+              10 IND-CAT-C-FRMT       PIC 9(8).
+              10 IND-CAT-D-FRMT       PIC 9(8).
+              10 IND-CAT-E-FRMT       PIC 9(8).
+              10 IND-CAT-F-FRMT       PIC 9(8).
+              10 IND-CAT-G-FRMT       PIC 9(8).
+              10 IND-CAT-H-FRMT       PIC 9(8).
+              10 IND-CAT-I-FRMT       PIC 9(8).
+              10 IND-CAT-J-FRMT       PIC 9(8).
+              10 IND-CAT-K-FRMT       PIC 9(8).
+              10 IND-CAT-L-FRMT       PIC 9(8).
+              10 IND-CAT-M-FRMT       PIC 9(8).
+              10 IND-CAT-N-FRMT       PIC 9(8).
+              10 IND-CAT-O-FRMT       PIC 9(8).
+              10 IND-CAT-P-FRMT       PIC 9(8).
+              10 IND-CAT-Q-FRMT       PIC 9(8).
+              10 IND-CAT-R-FRMT       PIC 9(8).
+              10 IND-CAT-S-FRMT       PIC 9(8).
+              10 IND-CAT-T-FRMT       PIC 9(8).
       *
       *                        Fields to get the formatted data by race.
       *
@@ -242,12 +249,12 @@
            05 RAC-FORMATTED-ENTRY OCCURS 200 TIMES.
               10 RAC-RID-FRMT         PIC 9(8).
               10 RAC-DAT-FRMT         PIC 9(8).
-              10 RAC-INA-FRMT         PIC 9(6).
-              10 RAC-CAT-A            PIC 9(6).
-              10 RAC-CAT-B            PIC 9(6).
-              10 RAC-CAT-C            PIC 9(6).
-              10 RAC-CAT-D            PIC 9(6).
-              10 RAC-CAT-E            PIC 9(6).
+              10 RAC-INA-FRMT         PIC 9(8).
+              10 RAC-CAT-A-FRMT       PIC 9(8).
+              10 RAC-CAT-B-FRMT       PIC 9(8).
+              10 RAC-CAT-C-FRMT       PIC 9(8).
+              10 RAC-CAT-D-FRMT       PIC 9(8).
+              10 RAC-CAT-E-FRMT       PIC 9(8).
       *
       *                      Fields to get the formatted data by gender.
       *
@@ -255,9 +262,9 @@
            05 GEN-FORMATTED-ENTRY OCCURS 200 TIMES.
               10 GEN-RID-FRMT         PIC 9(8).
               10 GEN-DAT-FRMT         PIC 9(8).
-              10 GEN-INA-FRMT         PIC 9(6).
-              10 GEN-M-FRMT           PIC 9(6).
-              10 GEN-F-FRMT           PIC 9(6).
+              10 GEN-INA-FRMT         PIC 9(8).
+              10 GEN-M-FRMT           PIC 9(8).
+              10 GEN-F-FRMT           PIC 9(8).
 
       *
       *                                             Some working storage
@@ -287,8 +294,11 @@
            OPEN OUTPUT UNEMPLOYMENT-CLAIMS.
        OPEN-FILE-END.
       *
-      *                                       Read the claims by age and
-      *                                        store the data in memory.
+      *-----------------------------------------------------------------
+      *----------READ AND STORE IN WS THE DIFFERENT FILES---------------
+      *-----------------------------------------------------------------
+      *
+      *                                                              Age
       *
        READ-NEXT-AGE-RECORD.
            MOVE 0 TO ENTRY-COUNT-AGE
@@ -300,7 +310,9 @@
               PERFORM READ-AGE-RECORD
            END-PERFORM.
        READ-NEXT-AGE-RECORD-END.
-
+      *
+      *                                                        Ethnicity
+      *
        READ-NEXT-ETH-RECORD.
            MOVE 0 TO ENTRY-COUNT-ETH
            MOVE SPACE TO LAST-RECORD
@@ -310,11 +322,54 @@
               PERFORM FORMAT-BY-ETH-TABLE
               PERFORM READ-ETH-RECORD
            END-PERFORM.
-       READ-NEXT-AGE-RECORD-END.
+       READ-NEXT-ETH-RECORD-END.
       *
-      *                                         Display as test for now.
+      *                                                         Industry
       *
-           PERFORM DISPLAY-WORKING-STORAGE.
+       READ-NEXT-IND-RECORD.
+           MOVE 0 TO ENTRY-COUNT-IND
+           MOVE SPACE TO LAST-RECORD
+           PERFORM READ-IND-RECORD.
+           PERFORM UNTIL LAST-RECORD EQUAL 'Y'
+              PERFORM POPULATE-BY-IND-TXT
+              PERFORM FORMAT-BY-IND-TABLE
+              PERFORM READ-IND-RECORD
+           END-PERFORM.
+       READ-NEXT-IND-RECORD-END.
+      *
+      *                                                             Race
+      *
+       READ-NEXT-RAC-RECORD.
+           MOVE 0 TO ENTRY-COUNT-RAC
+           MOVE SPACE TO LAST-RECORD
+           PERFORM READ-RAC-RECORD.
+           PERFORM UNTIL LAST-RECORD EQUAL 'Y'
+              PERFORM POPULATE-BY-RAC-TXT
+              PERFORM FORMAT-BY-RAC-TABLE
+              PERFORM READ-RAC-RECORD
+           END-PERFORM.
+       READ-NEXT-RAC-RECORD-END.
+      *
+      *                                                           Gender
+      *
+       READ-NEXT-GEN-RECORD.
+           MOVE 0 TO ENTRY-COUNT-GEN
+           MOVE SPACE TO LAST-RECORD
+           PERFORM READ-GEN-RECORD.
+           PERFORM UNTIL LAST-RECORD EQUAL 'Y'
+              PERFORM POPULATE-BY-GEN-TXT
+              PERFORM FORMAT-BY-GEN-TABLE
+              PERFORM READ-GEN-RECORD
+           END-PERFORM.
+       READ-NEXT-GEN-RECORD-END.
+      *
+      *                               Display what is in workin storage.
+      *
+      *    PERFORM DISPLAY-WS-AGE.
+      *    PERFORM DISPLAY-WS-ETH.
+      *    PERFORM DISPLAY-WS-IND.
+      *    PERFORM DISPLAY-WS-RAC.
+           PERFORM DISPLAY-WS-GEN.
       *
       *                                Close the files and stop the run.
       *
@@ -326,37 +381,57 @@
            CLOSE REPORT-BY-RACE.
            CLOSE REPORT-BY-GENDER.
            STOP RUN.
-
+      *
+      *-----------------------------------------------------------------
+      *----------PARAGRAPH TO READ THE FILES----------------------------
+      *-----------------------------------------------------------------
+      *
+      *                                                              Age
+      *
        READ-AGE-RECORD.
            READ REPORT-BY-AGE
            AT END MOVE 'Y' TO LAST-RECORD
            END-READ.
        READ-AGE-RECORD-END.
-
+      *
+      *                                                        Ethnicity
+      *
        READ-ETH-RECORD.
            READ REPORT-BY-ETHNICITY
            AT END MOVE 'Y' TO LAST-RECORD
            END-READ.
        READ-ETH-RECORD-END.
-
+      *
+      *                                                         Industry
+      *
        READ-IND-RECORD.
            READ REPORT-BY-INDUSTRY
            AT END MOVE 'Y' TO LAST-RECORD
            END-READ.
        READ-IND-RECORD-END.
-
+      *
+      *                                                             Race
+      *
        READ-RAC-RECORD.
            READ REPORT-BY-RACE
            AT END MOVE 'Y' TO LAST-RECORD
            END-READ.
        READ-RAC-RECORD-END.
-
+      *
+      *                                                           Gender
+      *
        READ-GEN-RECORD.
            READ REPORT-BY-GENDER
            AT END MOVE 'Y' TO LAST-RECORD
            END-READ.
        READ-GEN-RECORD-END.
-
+      *
+      *-----------------------------------------------------------------
+      *----------PARAGRAPHS TO POPULATE THE TEXTUAL DATA----------------
+      *-----------------------------------------------------------------
+      *
+      *                                                              Age
+      *
        POPULATE-BY-AGE-TXT.
            MOVE SPACES TO BY-AGE-TXT
            UNSTRING RECORD-BY-AGE DELIMITED BY '",'
@@ -375,7 +450,9 @@
            END-UNSTRING
            ADD 1 TO ENTRY-COUNT-AGE.
        POPULATE-BY-AGE-TXT-END.
-
+      *
+      *                                                        Ethnicity
+      *
        POPULATE-BY-ETH-TXT.
            MOVE SPACES TO BY-ETH-TXT
            UNSTRING RECORD-BY-ETHNICITY DELIMITED BY '",'
@@ -388,9 +465,78 @@
            END-UNSTRING
            ADD 1 TO ENTRY-COUNT-ETH.
        POPULATE-BY-ETH-TXT-END.
-
       *
-      *                            Paragraph to format the by-age table.
+      *                                                         Industry
+      *
+       POPULATE-BY-IND-TXT.
+           MOVE SPACES TO BY-IND-TXT
+           UNSTRING RECORD-BY-INDUSTRY DELIMITED BY '",'
+           INTO
+              IND-RID-TXT
+              IND-DAT-TXT
+              IND-INA-TXT
+              IND-CAT-A-TXT
+              IND-CAT-B-TXT
+              IND-CAT-C-TXT
+              IND-CAT-D-TXT
+              IND-CAT-E-TXT
+              IND-CAT-F-TXT
+              IND-CAT-G-TXT
+              IND-CAT-H-TXT
+              IND-CAT-I-TXT
+              IND-CAT-J-TXT
+              IND-CAT-K-TXT
+              IND-CAT-L-TXT
+              IND-CAT-M-TXT
+              IND-CAT-N-TXT
+              IND-CAT-O-TXT
+              IND-CAT-P-TXT
+              IND-CAT-Q-TXT
+              IND-CAT-R-TXT
+              IND-CAT-S-TXT
+              IND-CAT-T-TXT
+           END-UNSTRING
+           ADD 1 TO ENTRY-COUNT-IND.
+       POPULATE-BY-IND-TXT-END.
+      *
+      *                                                             Race
+      *
+       POPULATE-BY-RAC-TXT.
+           MOVE SPACES TO BY-RAC-TXT
+           UNSTRING RECORD-BY-RACE DELIMITED BY '",'
+           INTO
+              RAC-RID-TXT
+              RAC-DAT-TXT
+              RAC-INA-TXT
+              RAC-CAT-A-TXT
+              RAC-CAT-B-TXT
+              RAC-CAT-C-TXT
+              RAC-CAT-D-TXT
+              RAC-CAT-E-TXT
+           END-UNSTRING
+           ADD 1 TO ENTRY-COUNT-RAC.
+       POPULATE-BY-RAC-TXT-END.
+      *
+      *                                                           Gender
+      *
+       POPULATE-BY-GEN-TXT.
+           MOVE SPACES TO BY-GEN-TXT
+           UNSTRING RECORD-BY-GENDER DELIMITED BY '",'
+           INTO
+              GEN-RID-TXT
+              GEN-DAT-TXT
+              GEN-INA-TXT
+              GEN-M-TXT
+              GEN-F-TXT
+           END-UNSTRING
+           ADD 1 TO ENTRY-COUNT-GEN.
+       POPULATE-BY-GEN-TXT-END.
+      *
+      *-----------------------------------------------------------------
+      *----------PARAGRAPHS TO FORMAT THE TABLES------------------------
+      *-----------------------------------------------------------------
+      *
+      *                                                              Age
       *
        FORMAT-BY-AGE-TABLE.
            MOVE AGE-RID-TXT TO TEMP-TXT
@@ -426,7 +572,9 @@
            MOVE AGE-CAT-H-TXT TO TEMP-TXT
            CALL "TONUM" USING TEMP-TXT AGE-CAT-H-FRMT(ENTRY-COUNT-AGE).
        FORMAT-BY-AGE-TABLE-END.
-
+      *
+      *                                                        Ethnicity
+      *
        FORMAT-BY-ETH-TABLE.
            MOVE ETH-RID-TXT TO TEMP-TXT
            CALL "TONUM" USING TEMP-TXT ETH-RID-FRMT(ENTRY-COUNT-ETH)
@@ -444,11 +592,131 @@
            CALL "TONUM" USING TEMP-TXT ETH-CAT-B-FRMT(ENTRY-COUNT-ETH).
        FORMAT-BY-ETH-TABLE-END.
       *
-      *                                    Paragraph to show the content
+      *                                                         Industry
+      *
+       FORMAT-BY-IND-TABLE.
+           MOVE IND-RID-TXT TO TEMP-TXT
+           CALL "TONUM" USING TEMP-TXT IND-RID-FRMT(ENTRY-COUNT-IND)
+
+           MOVE IND-DAT-TXT TO TEMP-TXT
+           CALL "TONUM" USING TEMP-TXT IND-DAT-FRMT(ENTRY-COUNT-IND)
+
+           MOVE IND-INA-TXT TO TEMP-TXT
+           CALL "TONUM" USING TEMP-TXT IND-INA-FRMT(ENTRY-COUNT-IND)
+
+           MOVE IND-CAT-A-TXT TO TEMP-TXT
+           CALL "TONUM" USING TEMP-TXT IND-CAT-A-FRMT(ENTRY-COUNT-IND)
+
+           MOVE IND-CAT-B-TXT TO TEMP-TXT
+           CALL "TONUM" USING TEMP-TXT IND-CAT-B-FRMT(ENTRY-COUNT-IND)
+
+           MOVE IND-CAT-C-TXT TO TEMP-TXT
+           CALL "TONUM" USING TEMP-TXT IND-CAT-C-FRMT(ENTRY-COUNT-IND)
+
+           MOVE IND-CAT-D-TXT TO TEMP-TXT
+           CALL "TONUM" USING TEMP-TXT IND-CAT-D-FRMT(ENTRY-COUNT-IND)
+
+           MOVE IND-CAT-E-TXT TO TEMP-TXT
+           CALL "TONUM" USING TEMP-TXT IND-CAT-E-FRMT(ENTRY-COUNT-IND)
+
+           MOVE IND-CAT-F-TXT TO TEMP-TXT
+           CALL "TONUM" USING TEMP-TXT IND-CAT-F-FRMT(ENTRY-COUNT-IND)
+
+           MOVE IND-CAT-G-TXT TO TEMP-TXT
+           CALL "TONUM" USING TEMP-TXT IND-CAT-G-FRMT(ENTRY-COUNT-IND)
+
+           MOVE IND-CAT-H-TXT TO TEMP-TXT
+           CALL "TONUM" USING TEMP-TXT IND-CAT-H-FRMT(ENTRY-COUNT-IND)
+
+           MOVE IND-CAT-I-TXT TO TEMP-TXT
+           CALL "TONUM" USING TEMP-TXT IND-CAT-I-FRMT(ENTRY-COUNT-IND)
+
+           MOVE IND-CAT-J-TXT TO TEMP-TXT
+           CALL "TONUM" USING TEMP-TXT IND-CAT-J-FRMT(ENTRY-COUNT-IND)
+
+           MOVE IND-CAT-K-TXT TO TEMP-TXT
+           CALL "TONUM" USING TEMP-TXT IND-CAT-K-FRMT(ENTRY-COUNT-IND)
+
+           MOVE IND-CAT-L-TXT TO TEMP-TXT
+           CALL "TONUM" USING TEMP-TXT IND-CAT-L-FRMT(ENTRY-COUNT-IND)
+
+           MOVE IND-CAT-M-TXT TO TEMP-TXT
+           CALL "TONUM" USING TEMP-TXT IND-CAT-M-FRMT(ENTRY-COUNT-IND)
+
+           MOVE IND-CAT-N-TXT TO TEMP-TXT
+           CALL "TONUM" USING TEMP-TXT IND-CAT-N-FRMT(ENTRY-COUNT-IND)
+
+           MOVE IND-CAT-O-TXT TO TEMP-TXT
+           CALL "TONUM" USING TEMP-TXT IND-CAT-O-FRMT(ENTRY-COUNT-IND)
+
+           MOVE IND-CAT-P-TXT TO TEMP-TXT
+           CALL "TONUM" USING TEMP-TXT IND-CAT-P-FRMT(ENTRY-COUNT-IND)
+
+           MOVE IND-CAT-Q-TXT TO TEMP-TXT
+           CALL "TONUM" USING TEMP-TXT IND-CAT-Q-FRMT(ENTRY-COUNT-IND)
+
+           MOVE IND-CAT-R-TXT TO TEMP-TXT
+           CALL "TONUM" USING TEMP-TXT IND-CAT-R-FRMT(ENTRY-COUNT-IND)
+
+           MOVE IND-CAT-S-TXT TO TEMP-TXT
+           CALL "TONUM" USING TEMP-TXT IND-CAT-S-FRMT(ENTRY-COUNT-IND)
+
+           MOVE IND-CAT-T-TXT TO TEMP-TXT
+           CALL "TONUM" USING TEMP-TXT IND-CAT-T-FRMT(ENTRY-COUNT-IND).
+       FORMAT-BY-IND-TABLE-END.
+      *
+      *                                                             Race
+      *
+       FORMAT-BY-RAC-TABLE.
+           MOVE RAC-RID-TXT TO TEMP-TXT
+           CALL "TONUM" USING TEMP-TXT RAC-RID-FRMT(ENTRY-COUNT-RAC)
+
+           MOVE RAC-DAT-TXT TO TEMP-TXT
+           CALL "TONUM" USING TEMP-TXT RAC-DAT-FRMT(ENTRY-COUNT-RAC)
+
+           MOVE RAC-INA-TXT TO TEMP-TXT
+           CALL "TONUM" USING TEMP-TXT RAC-INA-FRMT(ENTRY-COUNT-RAC)
+
+           MOVE RAC-CAT-A-TXT TO TEMP-TXT
+           CALL "TONUM" USING TEMP-TXT RAC-CAT-A-FRMT(ENTRY-COUNT-RAC)
+
+           MOVE RAC-CAT-B-TXT TO TEMP-TXT
+           CALL "TONUM" USING TEMP-TXT RAC-CAT-B-FRMT(ENTRY-COUNT-RAC)
+
+           MOVE RAC-CAT-C-TXT TO TEMP-TXT
+           CALL "TONUM" USING TEMP-TXT RAC-CAT-C-FRMT(ENTRY-COUNT-RAC)
+
+           MOVE RAC-CAT-D-TXT TO TEMP-TXT
+           CALL "TONUM" USING TEMP-TXT RAC-CAT-D-FRMT(ENTRY-COUNT-RAC)
+
+           MOVE RAC-CAT-E-TXT TO TEMP-TXT
+           CALL "TONUM" USING TEMP-TXT RAC-CAT-E-FRMT(ENTRY-COUNT-RAC).
+       FORMAT-BY-RAC-TABLE-END.
+      *
+      *                                                           Gender
+      *
+       FORMAT-BY-GEN-TABLE.
+           MOVE GEN-RID-TXT TO TEMP-TXT
+           CALL "TONUM" USING TEMP-TXT GEN-RID-FRMT(ENTRY-COUNT-GEN)
+
+           MOVE GEN-DAT-TXT TO TEMP-TXT
+           CALL "TONUM" USING TEMP-TXT GEN-DAT-FRMT(ENTRY-COUNT-GEN)
+
+           MOVE GEN-INA-TXT TO TEMP-TXT
+           CALL "TONUM" USING TEMP-TXT GEN-INA-FRMT(ENTRY-COUNT-GEN)
+
+           MOVE GEN-M-TXT TO TEMP-TXT
+           CALL "TONUM" USING TEMP-TXT GEN-M-FRMT(ENTRY-COUNT-GEN)
+
+           MOVE GEN-F-TXT TO TEMP-TXT
+           CALL "TONUM" USING TEMP-TXT GEN-F-FRMT(ENTRY-COUNT-GEN).
+       FORMAT-BY-GEN-TABLE-END.
+      *
+      *                                   Paragraphs to show the content
       *                                          of the working storage.
       *
-       DISPLAY-WORKING-STORAGE.
-           DISPLAY "---- WS Content age -----"
+       DISPLAY-WS-AGE.
+           DISPLAY "---- WS Content Age -----"
            PERFORM VARYING ENTRY-INDEX FROM 1 BY 1
            UNTIL ENTRY-INDEX > ENTRY-COUNT-AGE
               DISPLAY "----- " ENTRY-INDEX " / "
@@ -466,9 +734,11 @@
               DISPLAY ">= 65: " AGE-CAT-H-FRMT(ENTRY-INDEX)
               DISPLAY "------------------------------"
            END-PERFORM
-           DISPLAY "-------------------------------"
+           DISPLAY "-------------------------------".
+       DISPLAY-WS-AGE-END.
 
-           DISPLAY "---- WS Content ethnicity -----"
+       DISPLAY-WS-ETH.
+           DISPLAY "---- WS Content Ethnicity -----"
            PERFORM VARYING ENTRY-INDEX FROM 1 BY 1
            UNTIL ENTRY-INDEX > ENTRY-COUNT-ETH
               DISPLAY "----- " ENTRY-INDEX " / "
@@ -482,4 +752,100 @@
               DISPLAY "------------------------------"
            END-PERFORM
            DISPLAY "-------------------------------".
-       DISPLAY-WORKING-STORAGE-END.
+       DISPLAY-WS-END. 
+
+       DISPLAY-WS-IND.
+           DISPLAY "----- WS Content Industry -----"
+           PERFORM VARYING ENTRY-INDEX FROM 1 BY 1
+           UNTIL ENTRY-INDEX > ENTRY-COUNT-IND
+              DISPLAY "----- " ENTRY-INDEX " / "
+                      ENTRY-COUNT-IND " -----"
+              DISPLAY "RECORD ID: " IND-RID-FRMT(ENTRY-INDEX)
+                      "DATE: " IND-DAT-FRMT(ENTRY-INDEX)
+              DISPLAY "INA: " IND-INA-FRMT(ENTRY-INDEX)
+              DISPLAY "Wholesale Trade: " 
+                      IND-CAT-A-FRMT(ENTRY-INDEX)
+              DISPLAY "Transportation & Warehouse: " 
+                      IND-CAT-B-FRMT(ENTRY-INDEX)
+              DISPLAY "Construction: " 
+                      IND-CAT-C-FRMT(ENTRY-INDEX)
+              DISPLAY "Finance & Insurance: " 
+                      IND-CAT-D-FRMT(ENTRY-INDEX)
+              DISPLAY "Manufacturing: " 
+                      IND-CAT-E-FRMT(ENTRY-INDEX)
+              DISPLAY "Agriculture / Forestry / Fishing / Hunting: " 
+                      IND-CAT-F-FRMT(ENTRY-INDEX)
+              DISPLAY "Public Administration: " 
+                      IND-CAT-G-FRMT(ENTRY-INDEX)
+              DISPLAY "Utilities: " 
+                      IND-CAT-H-FRMT(ENTRY-INDEX)
+              DISPLAY "Accomodation & Food Services: " 
+                      IND-CAT-I-FRMT(ENTRY-INDEX)
+              DISPLAY "Information: "
+                      IND-CAT-J-FRMT(ENTRY-INDEX)
+              DISPLAY "Professional / Scientific / Tech Services: " 
+                      IND-CAT-K-FRMT(ENTRY-INDEX)
+              DISPLAY "Real Estate & Rental & Leasing: " 
+                      IND-CAT-L-FRMT(ENTRY-INDEX)
+              DISPLAY "Other Services (except Public Administration): " 
+                      IND-CAT-M-FRMT(ENTRY-INDEX)
+              DISPLAY "Management of Companies & Enterprises: " 
+                      IND-CAT-N-FRMT(ENTRY-INDEX)
+              DISPLAY "Educational Services: " 
+                      IND-CAT-O-FRMT(ENTRY-INDEX)
+              DISPLAY "Mining: " 
+                      IND-CAT-P-FRMT(ENTRY-INDEX)
+              DISPLAY "Health Care & Social Assistance: " 
+                      IND-CAT-Q-FRMT(ENTRY-INDEX)
+              DISPLAY "Arts, Entertainment & Recreation: " 
+                      IND-CAT-R-FRMT(ENTRY-INDEX)
+              DISPLAY "Admin. & Support / Waste Mgmt. / Remedia. Serv: " 
+                      IND-CAT-S-FRMT(ENTRY-INDEX)
+              DISPLAY "Retail Trade: " 
+                      IND-CAT-T-FRMT(ENTRY-INDEX)
+              DISPLAY "------------------------------"
+           END-PERFORM
+           DISPLAY "-------------------------------".
+       DISPLAY-WS-IND-END.
+       
+       DISPLAY-WS-RAC.
+           DISPLAY "----- WS Content Race -----"
+           PERFORM VARYING ENTRY-INDEX FROM 1 BY 1
+           UNTIL ENTRY-INDEX > ENTRY-COUNT-RAC
+              DISPLAY "----- " ENTRY-INDEX " / "
+                      ENTRY-COUNT-RAC  " -----"
+              DISPLAY "RECORD ID: " RAC-RID-FRMT(ENTRY-INDEX)
+                      " DATE: " RAC-DAT-FRMT(ENTRY-INDEX)
+              DISPLAY "INA: " RAC-INA-FRMT(ENTRY-INDEX)       
+              DISPLAY "White: " 
+                      RAC-CAT-A-FRMT(ENTRY-INDEX)
+              DISPLAY "Asian: " 
+                      RAC-CAT-B-FRMT(ENTRY-INDEX)
+              DISPLAY "Black or African American: " 
+                      RAC-CAT-C-FRMT(ENTRY-INDEX)
+              DISPLAY "American Indian or Alaskan Native: " 
+                      RAC-CAT-D-FRMT(ENTRY-INDEX)
+              DISPLAY "Native Hawaiian or Other Pacific Islander: " 
+                      RAC-CAT-E-FRMT(ENTRY-INDEX)
+              DISPLAY "-------------------------------"           
+           END-PERFORM
+           DISPLAY "-------------------------------".
+        DISPLAY-WS-RAC-END.
+        
+        DISPLAY-WS-GEN.
+           DISPLAY "----- WS Content Gender -----"
+           PERFORM VARYING ENTRY-INDEX FROM 1 BY 1
+           UNTIL ENTRY-INDEX > ENTRY-COUNT-GEN
+              DISPLAY "----- " ENTRY-INDEX " / "
+                      ENTRY-COUNT-GEN  " -----"
+              DISPLAY "RECORD ID: " GEN-RID-FRMT(ENTRY-INDEX)
+                      " DATE: " GEN-DAT-FRMT(ENTRY-INDEX)
+              DISPLAY "INA: " GEN-INA-FRMT(ENTRY-INDEX)                     
+              DISPLAY "M: " 
+                      GEN-M-FRMT(ENTRY-INDEX)
+              DISPLAY "F: " 
+                      GEN-F-FRMT(ENTRY-INDEX)
+              DISPLAY "-------------------------------"
+           END-PERFORM
+           DISPLAY "-------------------------------".
+       DISPLAY-WS-GEN-END.
