@@ -1,6 +1,6 @@
       *                                      Program to compile the data
       *                                     from different csv files and
-      *                                    to merge them into one single 
+      *                                    to merge them into one single
       *                                                        database.
       *-----------------------------------------------------------------
        IDENTIFICATION DIVISION.
@@ -21,7 +21,7 @@
 
            SELECT UNEMPLOYMENT-CLAIMS ASSIGN TO ALLUC
            ORGANIZATION IS INDEXED
-           ACCESS MODE IS RANDOM
+           ACCESS MODE IS DYNAMIC
            RECORD KEY IS R-ID
            FILE STATUS IS WS-FS-UC.
       *
@@ -292,6 +292,30 @@
            OPEN INPUT REPORT-BY-RACE
            OPEN INPUT REPORT-BY-GENDER
            OPEN OUTPUT UNEMPLOYMENT-CLAIMS.
+      *
+      *                    Check that the opening of the file went well.
+      *
+           IF WS-FS-UC NOT EQUAL "00"
+              DISPLAY "Open failed with return code " WS-FS-UC
+              MOVE 12 TO RETURN-CODE
+              STOP RUN
+           END-IF.
+      *
+      *                       Write something to the file then close it.
+      *
+           MOVE SPACES TO UC-RECORD
+           MOVE "11111111" TO R-ID
+           WRITE UC-RECORD
+           CLOSE UNEMPLOYMENT-CLAIMS
+      *
+      *               Re-open it as I-O since it now contains something.
+      *
+           OPEN I-O UNEMPLOYMENT-CLAIMS
+           IF WS-FS-UC NOT EQUAL "00"
+              DISPLAY "Open failed with return code " WS-FS-UC
+              MOVE 12 TO RETURN-CODE
+              STOP RUN
+           END-IF.
        OPEN-FILE-END.
       *
       *-----------------------------------------------------------------
@@ -363,13 +387,16 @@
            END-PERFORM.
        READ-NEXT-GEN-RECORD-END.
       *
-      *                               Display what is in workin storage.
+      *                              Display what is in working storage.
       *
       *    PERFORM DISPLAY-WS-AGE.
       *    PERFORM DISPLAY-WS-ETH.
       *    PERFORM DISPLAY-WS-IND.
       *    PERFORM DISPLAY-WS-RAC.
-           PERFORM DISPLAY-WS-GEN.
+      *    PERFORM DISPLAY-WS-GEN.
+
+           PERFORM WRITE-BY-AGE.
+           PERFORM DISPLAY-EVERYTHING.
       *
       *                                Close the files and stop the run.
       *
@@ -711,6 +738,35 @@
            MOVE GEN-F-TXT TO TEMP-TXT
            CALL "TONUM" USING TEMP-TXT GEN-F-FRMT(ENTRY-COUNT-GEN).
        FORMAT-BY-GEN-TABLE-END.
+
+       WRITE-BY-AGE.
+           PERFORM VARYING ENTRY-INDEX FROM 1 BY 1
+           UNTIL ENTRY-INDEX > ENTRY-COUNT-AGE
+              MOVE SPACES TO UC-RECORD
+              MOVE AGE-RID-FRMT(ENTRY-INDEX) TO R-ID
+              MOVE AGE-DAT-FRMT(ENTRY-INDEX) TO R-DATE
+              MOVE AGE-INA-FRMT(ENTRY-INDEX) TO R-AGE-INA
+              MOVE AGE-CAT-A-FRMT(ENTRY-INDEX) TO R-AGE-CAT-A
+              MOVE AGE-CAT-B-FRMT(ENTRY-INDEX) TO R-AGE-CAT-B
+              MOVE AGE-CAT-C-FRMT(ENTRY-INDEX) TO R-AGE-CAT-C
+              MOVE AGE-CAT-D-FRMT(ENTRY-INDEX) TO R-AGE-CAT-D
+              MOVE AGE-CAT-E-FRMT(ENTRY-INDEX) TO R-AGE-CAT-E
+              MOVE AGE-CAT-F-FRMT(ENTRY-INDEX) TO R-AGE-CAT-F
+              MOVE AGE-CAT-G-FRMT(ENTRY-INDEX) TO R-AGE-CAT-G
+              MOVE AGE-CAT-H-FRMT(ENTRY-INDEX) TO R-AGE-CAT-H
+              WRITE UC-RECORD
+              EVALUATE WS-FS-UC
+                 WHEN "00"
+                    DISPLAY R-ID " written succesfully."
+                 WHEN "22"
+                    DISPLAY "Rercord with ID " R-ID " already exists"
+                 WHEN OTHER
+                    DISPLAY "Write has failed for " R-ID
+                            " with file status " WS-FS-UC
+                    MOVE 12 TO RETURN-CODE
+              END-EVALUATE
+           END-PERFORM.
+       WRITE-BY-AGE-END.
       *
       *                                   Paragraphs to show the content
       *                                          of the working storage.
@@ -752,7 +808,7 @@
               DISPLAY "------------------------------"
            END-PERFORM
            DISPLAY "-------------------------------".
-       DISPLAY-WS-END. 
+       DISPLAY-WS-END.
 
        DISPLAY-WS-IND.
            DISPLAY "----- WS Content Industry -----"
@@ -763,51 +819,51 @@
               DISPLAY "RECORD ID: " IND-RID-FRMT(ENTRY-INDEX)
                       "DATE: " IND-DAT-FRMT(ENTRY-INDEX)
               DISPLAY "INA: " IND-INA-FRMT(ENTRY-INDEX)
-              DISPLAY "Wholesale Trade: " 
+              DISPLAY "Wholesale Trade: "
                       IND-CAT-A-FRMT(ENTRY-INDEX)
-              DISPLAY "Transportation & Warehouse: " 
+              DISPLAY "Transportation & Warehouse: "
                       IND-CAT-B-FRMT(ENTRY-INDEX)
-              DISPLAY "Construction: " 
+              DISPLAY "Construction: "
                       IND-CAT-C-FRMT(ENTRY-INDEX)
-              DISPLAY "Finance & Insurance: " 
+              DISPLAY "Finance & Insurance: "
                       IND-CAT-D-FRMT(ENTRY-INDEX)
-              DISPLAY "Manufacturing: " 
+              DISPLAY "Manufacturing: "
                       IND-CAT-E-FRMT(ENTRY-INDEX)
-              DISPLAY "Agriculture / Forestry / Fishing / Hunting: " 
+              DISPLAY "Agriculture / Forestry / Fishing / Hunting: "
                       IND-CAT-F-FRMT(ENTRY-INDEX)
-              DISPLAY "Public Administration: " 
+              DISPLAY "Public Administration: "
                       IND-CAT-G-FRMT(ENTRY-INDEX)
-              DISPLAY "Utilities: " 
+              DISPLAY "Utilities: "
                       IND-CAT-H-FRMT(ENTRY-INDEX)
-              DISPLAY "Accomodation & Food Services: " 
+              DISPLAY "Accomodation & Food Services: "
                       IND-CAT-I-FRMT(ENTRY-INDEX)
               DISPLAY "Information: "
                       IND-CAT-J-FRMT(ENTRY-INDEX)
-              DISPLAY "Professional / Scientific / Tech Services: " 
+              DISPLAY "Professional / Scientific / Tech Services: "
                       IND-CAT-K-FRMT(ENTRY-INDEX)
-              DISPLAY "Real Estate & Rental & Leasing: " 
+              DISPLAY "Real Estate & Rental & Leasing: "
                       IND-CAT-L-FRMT(ENTRY-INDEX)
-              DISPLAY "Other Services (except Public Administration): " 
+              DISPLAY "Other Services (except Public Administration): "
                       IND-CAT-M-FRMT(ENTRY-INDEX)
-              DISPLAY "Management of Companies & Enterprises: " 
+              DISPLAY "Management of Companies & Enterprises: "
                       IND-CAT-N-FRMT(ENTRY-INDEX)
-              DISPLAY "Educational Services: " 
+              DISPLAY "Educational Services: "
                       IND-CAT-O-FRMT(ENTRY-INDEX)
-              DISPLAY "Mining: " 
+              DISPLAY "Mining: "
                       IND-CAT-P-FRMT(ENTRY-INDEX)
-              DISPLAY "Health Care & Social Assistance: " 
+              DISPLAY "Health Care & Social Assistance: "
                       IND-CAT-Q-FRMT(ENTRY-INDEX)
-              DISPLAY "Arts, Entertainment & Recreation: " 
+              DISPLAY "Arts, Entertainment & Recreation: "
                       IND-CAT-R-FRMT(ENTRY-INDEX)
-              DISPLAY "Admin. & Support / Waste Mgmt. / Remedia. Serv: " 
+              DISPLAY "Admin. & Support / Waste Mgmt. / Remedia. Serv: "
                       IND-CAT-S-FRMT(ENTRY-INDEX)
-              DISPLAY "Retail Trade: " 
+              DISPLAY "Retail Trade: "
                       IND-CAT-T-FRMT(ENTRY-INDEX)
               DISPLAY "------------------------------"
            END-PERFORM
            DISPLAY "-------------------------------".
        DISPLAY-WS-IND-END.
-       
+
        DISPLAY-WS-RAC.
            DISPLAY "----- WS Content Race -----"
            PERFORM VARYING ENTRY-INDEX FROM 1 BY 1
@@ -816,22 +872,22 @@
                       ENTRY-COUNT-RAC  " -----"
               DISPLAY "RECORD ID: " RAC-RID-FRMT(ENTRY-INDEX)
                       " DATE: " RAC-DAT-FRMT(ENTRY-INDEX)
-              DISPLAY "INA: " RAC-INA-FRMT(ENTRY-INDEX)       
-              DISPLAY "White: " 
+              DISPLAY "INA: " RAC-INA-FRMT(ENTRY-INDEX)
+              DISPLAY "White: "
                       RAC-CAT-A-FRMT(ENTRY-INDEX)
-              DISPLAY "Asian: " 
+              DISPLAY "Asian: "
                       RAC-CAT-B-FRMT(ENTRY-INDEX)
-              DISPLAY "Black or African American: " 
+              DISPLAY "Black or African American: "
                       RAC-CAT-C-FRMT(ENTRY-INDEX)
-              DISPLAY "American Indian or Alaskan Native: " 
+              DISPLAY "American Indian or Alaskan Native: "
                       RAC-CAT-D-FRMT(ENTRY-INDEX)
-              DISPLAY "Native Hawaiian or Other Pacific Islander: " 
+              DISPLAY "Native Hawaiian or Other Pacific Islander: "
                       RAC-CAT-E-FRMT(ENTRY-INDEX)
-              DISPLAY "-------------------------------"           
+              DISPLAY "-------------------------------"
            END-PERFORM
            DISPLAY "-------------------------------".
         DISPLAY-WS-RAC-END.
-        
+
         DISPLAY-WS-GEN.
            DISPLAY "----- WS Content Gender -----"
            PERFORM VARYING ENTRY-INDEX FROM 1 BY 1
@@ -840,12 +896,44 @@
                       ENTRY-COUNT-GEN  " -----"
               DISPLAY "RECORD ID: " GEN-RID-FRMT(ENTRY-INDEX)
                       " DATE: " GEN-DAT-FRMT(ENTRY-INDEX)
-              DISPLAY "INA: " GEN-INA-FRMT(ENTRY-INDEX)                     
-              DISPLAY "M: " 
+              DISPLAY "INA: " GEN-INA-FRMT(ENTRY-INDEX)
+              DISPLAY "M: "
                       GEN-M-FRMT(ENTRY-INDEX)
-              DISPLAY "F: " 
+              DISPLAY "F: "
                       GEN-F-FRMT(ENTRY-INDEX)
               DISPLAY "-------------------------------"
            END-PERFORM
            DISPLAY "-------------------------------".
        DISPLAY-WS-GEN-END.
+
+       DISPLAY-EVERYTHING.
+           MOVE LOW-VALUES TO R-ID.
+           START UNEMPLOYMENT-CLAIMS KEY IS NOT LESS THAN R-ID
+              INVALID KEY
+                 DISPLAY "No record in the file."
+                 MOVE 'Y' TO LAST-RECORD
+              NOT INVALID KEY
+                 MOVE SPACE TO LAST-RECORD
+           END-START
+           PERFORM UNTIL LAST-RECORD EQUAL 'Y'
+              READ UNEMPLOYMENT-CLAIMS NEXT RECORD
+                 AT END
+                    MOVE 'Y' TO LAST-RECORD
+                 NOT AT END
+                    DISPLAY "--------------------"
+                    DISPLAY "Claims by age ----- "
+                    DISPLAY "ID: " R-ID " |  "
+                            "DATE: " R-DATE
+                    DISPLAY "INA: " R-AGE-INA " |  "
+                            "<= 22: "   R-AGE-CAT-A " |  "
+                            "22 - 24: " R-AGE-CAT-B " |  "
+                            "25 - 34: " R-AGE-CAT-C " |  "
+                            "35 - 44: " R-AGE-CAT-D " |  "
+                            "45 - 54: " R-AGE-CAT-E " |  "
+                            "55 - 59: " R-AGE-CAT-F " |  "
+                            "60 - 64: " R-AGE-CAT-G " |  "
+                            ">= 65: " R-AGE-CAT-H
+              END-READ
+           END-PERFORM.
+       DISPLAY-EVERYTHING-END.
+
