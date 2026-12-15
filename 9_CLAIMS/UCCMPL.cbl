@@ -304,7 +304,7 @@
       *                       Write something to the file then close it.
       *
            MOVE SPACES TO UC-RECORD
-           MOVE "11111111" TO R-ID
+           MOVE "99999999" TO R-ID
            WRITE UC-RECORD
            CLOSE UNEMPLOYMENT-CLAIMS
       *
@@ -396,6 +396,7 @@
       *    PERFORM DISPLAY-WS-GEN.
 
            PERFORM WRITE-BY-AGE.
+           PERFORM MERGE-BY-ETH.
            PERFORM DISPLAY-EVERYTHING.
       *
       *                                Close the files and stop the run.
@@ -767,6 +768,31 @@
               END-EVALUATE
            END-PERFORM.
        WRITE-BY-AGE-END.
+
+       MERGE-BY-ETH.
+           PERFORM VARYING ENTRY-INDEX FROM 1 BY 1
+           UNTIL ENTRY-INDEX > ENTRY-COUNT-ETH
+              MOVE SPACES TO UC-RECORD
+              MOVE ETH-RID-FRMT(ENTRY-INDEX) TO R-ID
+              READ UNEMPLOYMENT-CLAIMS
+              MOVE ETH-INA-FRMT(ENTRY-INDEX) TO R-ETH-INA
+              MOVE ETH-CAT-A-FRMT(ENTRY-INDEX) TO R-ETH-CAT-A
+              MOVE ETH-CAT-B-FRMT(ENTRY-INDEX) TO R-ETH-CAT-B
+              EVALUATE WS-FS-UC
+              WHEN "00"
+                 REWRITE UC-RECORD
+                 DISPLAY R-ID " re-written successfully"
+              WHEN "23"
+                 WRITE UC-RECORD
+                 DISPLAY R-ID " written succesfully"
+              WHEN OTHER
+                 DISPLAY "Read failed for " R-ID
+                         "With file status: " WS-FS-UC
+                 MOVE 12 TO RETURN-CODE
+                 STOP RUN
+              END-EVALUATE
+           END-PERFORM.
+       MERGE-BY-ETH-END.
       *
       *                                   Paragraphs to show the content
       *                                          of the working storage.
@@ -933,7 +959,12 @@
                             "55 - 59: " R-AGE-CAT-F " |  "
                             "60 - 64: " R-AGE-CAT-G " |  "
                             ">= 65: " R-AGE-CAT-H
+                    DISPLAY "--------------------"
+                    DISPLAY "Claims by ethnicity -----"
+                    DISPLAY "INA: " R-ETH-INA " |  "
+                            "Hispanic or Latino: " R-ETH-CAT-A " |  "
+                            "not Hispanic or Latino: "
+                            R-ETH-CAT-B " |  "
               END-READ
            END-PERFORM.
        DISPLAY-EVERYTHING-END.
-
