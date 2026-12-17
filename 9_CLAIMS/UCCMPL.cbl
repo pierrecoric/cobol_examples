@@ -83,8 +83,8 @@
               10 R-RAC-CAT-E          PIC X(8).
            05 GEN-REC.
               10 R-GEN-INA            PIC X(8).
-              10 R-GEN-M              PIC X(8).
               10 R-GEN-F              PIC X(8).
+              10 R-GEN-M              PIC X(8).
       *
       *                                         File definitions for the
       *                                            different CSV inputs.
@@ -182,8 +182,8 @@
            05 GEN-RID-TXT            PIC X(10).
            05 GEN-DAT-TXT            PIC X(11).
            05 GEN-INA-TXT            PIC X(8).
-           05 GEN-M-TXT              PIC X(8).
            05 GEN-F-TXT              PIC X(8).
+           05 GEN-M-TXT              PIC X(8).
       *
       *-----------------------------------------------------------------
       *----------TABLES FOR DATA AS NUMBERS-----------------------------
@@ -263,8 +263,8 @@
               10 GEN-RID-FRMT         PIC 9(8).
               10 GEN-DAT-FRMT         PIC 9(8).
               10 GEN-INA-FRMT         PIC 9(8).
-              10 GEN-M-FRMT           PIC 9(8).
               10 GEN-F-FRMT           PIC 9(8).
+              10 GEN-M-FRMT           PIC 9(8).
 
       *
       *                                             Some working storage
@@ -278,6 +278,8 @@
        01  ENTRY-INDEX                PIC 9(3).
        01  LAST-RECORD                PIC X VALUE SPACE.
        01  TEMP-TXT                   PIC X(15).
+       01  WRITTEN-ENTRIES            PIC 9(5) VALUE 0.
+       01  REWRITTEN-ENTRIES          PIC 9(5) VALUE 0.
       *
       *-----------------------------------------------------------------
        PROCEDURE DIVISION.
@@ -397,6 +399,9 @@
 
            PERFORM WRITE-BY-AGE.
            PERFORM MERGE-BY-ETH.
+           PERFORM MERGE-BY-IND.
+           PERFORM MERGE-BY-RAC.
+           PERFORM MERGE-BY-GEN.
            PERFORM DISPLAY-EVERYTHING.
       *
       *                                Close the files and stop the run.
@@ -554,8 +559,8 @@
               GEN-RID-TXT
               GEN-DAT-TXT
               GEN-INA-TXT
-              GEN-M-TXT
               GEN-F-TXT
+              GEN-M-TXT
            END-UNSTRING
            ADD 1 TO ENTRY-COUNT-GEN.
        POPULATE-BY-GEN-TXT-END.
@@ -733,11 +738,11 @@
            MOVE GEN-INA-TXT TO TEMP-TXT
            CALL "TONUM" USING TEMP-TXT GEN-INA-FRMT(ENTRY-COUNT-GEN)
 
-           MOVE GEN-M-TXT TO TEMP-TXT
-           CALL "TONUM" USING TEMP-TXT GEN-M-FRMT(ENTRY-COUNT-GEN)
-
            MOVE GEN-F-TXT TO TEMP-TXT
-           CALL "TONUM" USING TEMP-TXT GEN-F-FRMT(ENTRY-COUNT-GEN).
+           CALL "TONUM" USING TEMP-TXT GEN-F-FRMT(ENTRY-COUNT-GEN)
+
+           MOVE GEN-M-TXT TO TEMP-TXT
+           CALL "TONUM" USING TEMP-TXT GEN-M-FRMT(ENTRY-COUNT-GEN).
        FORMAT-BY-GEN-TABLE-END.
 
        WRITE-BY-AGE.
@@ -758,8 +763,11 @@
               WRITE UC-RECORD
               EVALUATE WS-FS-UC
                  WHEN "00"
-                    DISPLAY R-ID " written succesfully."
+                    ADD 1 TO WRITTEN-ENTRIES
                  WHEN "22"
+      *
+      *                                Normally, this should not happen.
+      *
                     DISPLAY "Rercord with ID " R-ID " already exists"
                  WHEN OTHER
                     DISPLAY "Write has failed for " R-ID
@@ -781,10 +789,10 @@
               EVALUATE WS-FS-UC
               WHEN "00"
                  REWRITE UC-RECORD
-                 DISPLAY R-ID " re-written successfully"
+                 ADD 1 TO REWRITTEN-ENTRIES
               WHEN "23"
                  WRITE UC-RECORD
-                 DISPLAY R-ID " written succesfully"
+                 ADD 1 TO WRITTEN-ENTRIES
               WHEN OTHER
                  DISPLAY "Read failed for " R-ID
                          "With file status: " WS-FS-UC
@@ -793,6 +801,102 @@
               END-EVALUATE
            END-PERFORM.
        MERGE-BY-ETH-END.
+
+       MERGE-BY-IND.
+           PERFORM VARYING ENTRY-INDEX FROM 1 BY 1
+           UNTIL ENTRY-INDEX > ENTRY-COUNT-IND
+              MOVE SPACES TO UC-RECORD
+              MOVE IND-RID-FRMT(ENTRY-INDEX) TO R-ID
+              READ UNEMPLOYMENT-CLAIMS
+              MOVE IND-INA-FRMT(ENTRY-INDEX) TO R-IND-INA
+              MOVE IND-CAT-A-FRMT(ENTRY-INDEX) TO R-IND-CAT-A
+              MOVE IND-CAT-B-FRMT(ENTRY-INDEX) TO R-IND-CAT-B
+              MOVE IND-CAT-C-FRMT(ENTRY-INDEX) TO R-IND-CAT-C
+              MOVE IND-CAT-D-FRMT(ENTRY-INDEX) TO R-IND-CAT-D
+              MOVE IND-CAT-E-FRMT(ENTRY-INDEX) TO R-IND-CAT-E
+              MOVE IND-CAT-F-FRMT(ENTRY-INDEX) TO R-IND-CAT-F
+              MOVE IND-CAT-G-FRMT(ENTRY-INDEX) TO R-IND-CAT-G
+              MOVE IND-CAT-H-FRMT(ENTRY-INDEX) TO R-IND-CAT-H
+              MOVE IND-CAT-I-FRMT(ENTRY-INDEX) TO R-IND-CAT-I
+              MOVE IND-CAT-J-FRMT(ENTRY-INDEX) TO R-IND-CAT-J
+              MOVE IND-CAT-K-FRMT(ENTRY-INDEX) TO R-IND-CAT-K
+              MOVE IND-CAT-L-FRMT(ENTRY-INDEX) TO R-IND-CAT-L
+              MOVE IND-CAT-M-FRMT(ENTRY-INDEX) TO R-IND-CAT-M
+              MOVE IND-CAT-N-FRMT(ENTRY-INDEX) TO R-IND-CAT-N
+              MOVE IND-CAT-O-FRMT(ENTRY-INDEX) TO R-IND-CAT-O
+              MOVE IND-CAT-P-FRMT(ENTRY-INDEX) TO R-IND-CAT-P
+              MOVE IND-CAT-Q-FRMT(ENTRY-INDEX) TO R-IND-CAT-Q
+              MOVE IND-CAT-R-FRMT(ENTRY-INDEX) TO R-IND-CAT-R
+              MOVE IND-CAT-S-FRMT(ENTRY-INDEX) TO R-IND-CAT-S
+              MOVE IND-CAT-T-FRMT(ENTRY-INDEX) TO R-IND-CAT-T
+              EVALUATE WS-FS-UC
+                 WHEN "00"
+                    REWRITE UC-RECORD
+                    ADD 1 TO REWRITTEN-ENTRIES
+                 WHEN "23"
+                    WRITE UC-RECORD
+                    ADD 1 TO WRITTEN-ENTRIES
+                 WHEN OTHER
+                    DISPLAY "Read failed for " R-ID
+                         "With file status: " WS-FS-UC
+                    MOVE 12 TO RETURN-CODE
+                    STOP RUN
+              END-EVALUATE
+           END-PERFORM.
+       MERGE-BY-IND-END.
+
+       MERGE-BY-RAC.
+           PERFORM VARYING ENTRY-INDEX FROM 1 BY 1
+           UNTIL ENTRY-INDEX > ENTRY-COUNT-RAC
+              MOVE SPACES TO UC-RECORD
+              MOVE RAC-RID-FRMT(ENTRY-INDEX) TO R-ID
+              READ UNEMPLOYMENT-CLAIMS
+              MOVE RAC-INA-FRMT(ENTRY-INDEX) TO R-RAC-INA
+              MOVE RAC-CAT-A-FRMT(ENTRY-INDEX) TO R-RAC-CAT-A
+              MOVE RAC-CAT-B-FRMT(ENTRY-INDEX) TO R-RAC-CAT-B
+              MOVE RAC-CAT-C-FRMT(ENTRY-INDEX) TO R-RAC-CAT-C
+              MOVE RAC-CAT-D-FRMT(ENTRY-INDEX) TO R-RAC-CAT-D
+              MOVE RAC-CAT-E-FRMT(ENTRY-INDEX) TO R-RAC-CAT-E
+              EVALUATE WS-FS-UC
+                 WHEN "00"
+                    REWRITE UC-RECORD
+                    ADD 1 TO REWRITTEN-ENTRIES
+                 WHEN "23"
+                    WRITE UC-RECORD
+                    ADD 1 TO WRITTEN-ENTRIES
+                 WHEN OTHER
+                    DISPLAY "Read failed for " R-ID
+                         "With file status: " WS-FS-UC
+                    MOVE 12 TO RETURN-CODE
+                    STOP RUN
+              END-EVALUATE
+           END-PERFORM.
+       MERGE-BY-RAC-END.
+
+       MERGE-BY-GEN.
+           PERFORM VARYING ENTRY-INDEX FROM 1 BY 1
+           UNTIL ENTRY-INDEX > ENTRY-COUNT-GEN
+              MOVE SPACES TO UC-RECORD
+              MOVE GEN-RID-FRMT(ENTRY-INDEX) TO R-ID
+              READ UNEMPLOYMENT-CLAIMS
+              MOVE GEN-INA-FRMT(ENTRY-INDEX) TO R-GEN-INA
+              MOVE GEN-F-FRMT(ENTRY-INDEX) TO R-GEN-F
+              MOVE GEN-M-FRMT(ENTRY-INDEX) TO R-GEN-M
+              EVALUATE WS-FS-UC
+                 WHEN "00"
+                    REWRITE UC-RECORD
+                    ADD 1 TO REWRITTEN-ENTRIES
+                 WHEN "23"
+                    WRITE UC-RECORD
+                    ADD 1 TO WRITTEN-ENTRIES
+                 WHEN OTHER
+                    DISPLAY "Read failed for " R-ID
+                         "With file status: " WS-FS-UC
+                    MOVE 12 TO RETURN-CODE
+                    STOP RUN
+              END-EVALUATE
+           END-PERFORM.
+       MERGE-BY-GEN-END.
       *
       *                                   Paragraphs to show the content
       *                                          of the working storage.
@@ -923,10 +1027,10 @@
               DISPLAY "RECORD ID: " GEN-RID-FRMT(ENTRY-INDEX)
                       " DATE: " GEN-DAT-FRMT(ENTRY-INDEX)
               DISPLAY "INA: " GEN-INA-FRMT(ENTRY-INDEX)
-              DISPLAY "M: "
-                      GEN-M-FRMT(ENTRY-INDEX)
               DISPLAY "F: "
                       GEN-F-FRMT(ENTRY-INDEX)
+              DISPLAY "M: "
+                      GEN-M-FRMT(ENTRY-INDEX)
               DISPLAY "-------------------------------"
            END-PERFORM
            DISPLAY "-------------------------------".
@@ -965,6 +1069,16 @@
                             "Hispanic or Latino: " R-ETH-CAT-A " |  "
                             "not Hispanic or Latino: "
                             R-ETH-CAT-B " |  "
+                    DISPLAY "Claims by industry -----"
+                    DISPLAY "INA: " R-IND-INA " |  "
+                    DISPLAY "Claims by race -----"
+                    DISPLAY "INA: " R-RAC-INA " |  "
+                    DISPLAY "Claims by gender -----"
+                    DISPLAY "INA: " R-GEN-INA " |  "
+                            "F: " R-GEN-F " |  "
+                            "M: " R-GEN-M
               END-READ
-           END-PERFORM.
+           END-PERFORM
+           DISPLAY "Written: " WRITTEN-ENTRIES
+           DISPLAY "Re-written: " REWRITTEN-ENTRIES.
        DISPLAY-EVERYTHING-END.
