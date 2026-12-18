@@ -389,20 +389,17 @@
            END-PERFORM.
        READ-NEXT-GEN-RECORD-END.
       *
-      *                              Display what is in working storage.
+      *                                               Call the different
+      *                                              paragraphs to merge
+      *                                                        the data.
       *
-      *    PERFORM DISPLAY-WS-AGE.
-      *    PERFORM DISPLAY-WS-ETH.
-      *    PERFORM DISPLAY-WS-IND.
-      *    PERFORM DISPLAY-WS-RAC.
-      *    PERFORM DISPLAY-WS-GEN.
-
            PERFORM WRITE-BY-AGE.
            PERFORM MERGE-BY-ETH.
            PERFORM MERGE-BY-IND.
            PERFORM MERGE-BY-RAC.
            PERFORM MERGE-BY-GEN.
-           PERFORM DISPLAY-EVERYTHING.
+           DISPLAY "Written entries: " WRITTEN-ENTRIES. 
+           DISPLAY "Re-written entries: " REWRITTEN-ENTRIES.
       *
       *                                Close the files and stop the run.
       *
@@ -744,7 +741,12 @@
            MOVE GEN-M-TXT TO TEMP-TXT
            CALL "TONUM" USING TEMP-TXT GEN-M-FRMT(ENTRY-COUNT-GEN).
        FORMAT-BY-GEN-TABLE-END.
-
+      *-----------------------------------------------------------------
+      *----------PARAGRAPHS TO MERGE THE DATA --------------------------
+      *-----------------------------------------------------------------
+      *
+      *                                             First, Write by age.
+      * 
        WRITE-BY-AGE.
            PERFORM VARYING ENTRY-INDEX FROM 1 BY 1
            UNTIL ENTRY-INDEX > ENTRY-COUNT-AGE
@@ -776,7 +778,9 @@
               END-EVALUATE
            END-PERFORM.
        WRITE-BY-AGE-END.
-
+      *
+      *                                              Merge by ethnicity.
+      *
        MERGE-BY-ETH.
            PERFORM VARYING ENTRY-INDEX FROM 1 BY 1
            UNTIL ENTRY-INDEX > ENTRY-COUNT-ETH
@@ -801,7 +805,9 @@
               END-EVALUATE
            END-PERFORM.
        MERGE-BY-ETH-END.
-
+      *
+      *                                               Merge by industry.
+      *
        MERGE-BY-IND.
            PERFORM VARYING ENTRY-INDEX FROM 1 BY 1
            UNTIL ENTRY-INDEX > ENTRY-COUNT-IND
@@ -844,7 +850,9 @@
               END-EVALUATE
            END-PERFORM.
        MERGE-BY-IND-END.
-
+      *
+      *                                                   Merge by race.
+      *
        MERGE-BY-RAC.
            PERFORM VARYING ENTRY-INDEX FROM 1 BY 1
            UNTIL ENTRY-INDEX > ENTRY-COUNT-RAC
@@ -872,7 +880,9 @@
               END-EVALUATE
            END-PERFORM.
        MERGE-BY-RAC-END.
-
+      *
+      *                                                 Merge by gender.
+      *
        MERGE-BY-GEN.
            PERFORM VARYING ENTRY-INDEX FROM 1 BY 1
            UNTIL ENTRY-INDEX > ENTRY-COUNT-GEN
@@ -897,188 +907,3 @@
               END-EVALUATE
            END-PERFORM.
        MERGE-BY-GEN-END.
-      *
-      *                                   Paragraphs to show the content
-      *                                          of the working storage.
-      *
-       DISPLAY-WS-AGE.
-           DISPLAY "---- WS Content Age -----"
-           PERFORM VARYING ENTRY-INDEX FROM 1 BY 1
-           UNTIL ENTRY-INDEX > ENTRY-COUNT-AGE
-              DISPLAY "----- " ENTRY-INDEX " / "
-                      ENTRY-COUNT-AGE  " -----"
-              DISPLAY "RECORD ID: " AGE-RID-FRMT(ENTRY-INDEX)
-                      " DATE: " AGE-DAT-FRMT(ENTRY-INDEX)
-              DISPLAY "INA: " AGE-INA-FRMT(ENTRY-INDEX)
-              DISPLAY "<22: " AGE-CAT-A-FRMT(ENTRY-INDEX)
-              DISPLAY "22 - 24: " AGE-CAT-B-FRMT(ENTRY-INDEX)
-              DISPLAY "25 - 34: " AGE-CAT-C-FRMT(ENTRY-INDEX)
-              DISPLAY "35 - 44: " AGE-CAT-D-FRMT(ENTRY-INDEX)
-              DISPLAY "45 - 54: " AGE-CAT-E-FRMT(ENTRY-INDEX)
-              DISPLAY "55 - 59: " AGE-CAT-F-FRMT(ENTRY-INDEX)
-              DISPLAY "60 - 64: " AGE-CAT-G-FRMT(ENTRY-INDEX)
-              DISPLAY ">= 65: " AGE-CAT-H-FRMT(ENTRY-INDEX)
-              DISPLAY "------------------------------"
-           END-PERFORM
-           DISPLAY "-------------------------------".
-       DISPLAY-WS-AGE-END.
-
-       DISPLAY-WS-ETH.
-           DISPLAY "---- WS Content Ethnicity -----"
-           PERFORM VARYING ENTRY-INDEX FROM 1 BY 1
-           UNTIL ENTRY-INDEX > ENTRY-COUNT-ETH
-              DISPLAY "----- " ENTRY-INDEX " / "
-                      ENTRY-COUNT-ETH  " -----"
-              DISPLAY "RECORD ID: " ETH-RID-FRMT(ENTRY-INDEX)
-                      " DATE: " ETH-DAT-FRMT(ENTRY-INDEX)
-              DISPLAY "INA: " ETH-INA-FRMT(ENTRY-INDEX)
-              DISPLAY "Hispanic or Latino: " ETH-CAT-A-FRMT(ENTRY-INDEX)
-              DISPLAY "Not Hispanic or Latino: "
-                      ETH-CAT-B-FRMT(ENTRY-INDEX)
-              DISPLAY "------------------------------"
-           END-PERFORM
-           DISPLAY "-------------------------------".
-       DISPLAY-WS-END.
-
-       DISPLAY-WS-IND.
-           DISPLAY "----- WS Content Industry -----"
-           PERFORM VARYING ENTRY-INDEX FROM 1 BY 1
-           UNTIL ENTRY-INDEX > ENTRY-COUNT-IND
-              DISPLAY "----- " ENTRY-INDEX " / "
-                      ENTRY-COUNT-IND " -----"
-              DISPLAY "RECORD ID: " IND-RID-FRMT(ENTRY-INDEX)
-                      "DATE: " IND-DAT-FRMT(ENTRY-INDEX)
-              DISPLAY "INA: " IND-INA-FRMT(ENTRY-INDEX)
-              DISPLAY "Wholesale Trade: "
-                      IND-CAT-A-FRMT(ENTRY-INDEX)
-              DISPLAY "Transportation & Warehouse: "
-                      IND-CAT-B-FRMT(ENTRY-INDEX)
-              DISPLAY "Construction: "
-                      IND-CAT-C-FRMT(ENTRY-INDEX)
-              DISPLAY "Finance & Insurance: "
-                      IND-CAT-D-FRMT(ENTRY-INDEX)
-              DISPLAY "Manufacturing: "
-                      IND-CAT-E-FRMT(ENTRY-INDEX)
-              DISPLAY "Agriculture / Forestry / Fishing / Hunting: "
-                      IND-CAT-F-FRMT(ENTRY-INDEX)
-              DISPLAY "Public Administration: "
-                      IND-CAT-G-FRMT(ENTRY-INDEX)
-              DISPLAY "Utilities: "
-                      IND-CAT-H-FRMT(ENTRY-INDEX)
-              DISPLAY "Accomodation & Food Services: "
-                      IND-CAT-I-FRMT(ENTRY-INDEX)
-              DISPLAY "Information: "
-                      IND-CAT-J-FRMT(ENTRY-INDEX)
-              DISPLAY "Professional / Scientific / Tech Services: "
-                      IND-CAT-K-FRMT(ENTRY-INDEX)
-              DISPLAY "Real Estate & Rental & Leasing: "
-                      IND-CAT-L-FRMT(ENTRY-INDEX)
-              DISPLAY "Other Services (except Public Administration): "
-                      IND-CAT-M-FRMT(ENTRY-INDEX)
-              DISPLAY "Management of Companies & Enterprises: "
-                      IND-CAT-N-FRMT(ENTRY-INDEX)
-              DISPLAY "Educational Services: "
-                      IND-CAT-O-FRMT(ENTRY-INDEX)
-              DISPLAY "Mining: "
-                      IND-CAT-P-FRMT(ENTRY-INDEX)
-              DISPLAY "Health Care & Social Assistance: "
-                      IND-CAT-Q-FRMT(ENTRY-INDEX)
-              DISPLAY "Arts, Entertainment & Recreation: "
-                      IND-CAT-R-FRMT(ENTRY-INDEX)
-              DISPLAY "Admin. & Support / Waste Mgmt. / Remedia. Serv: "
-                      IND-CAT-S-FRMT(ENTRY-INDEX)
-              DISPLAY "Retail Trade: "
-                      IND-CAT-T-FRMT(ENTRY-INDEX)
-              DISPLAY "------------------------------"
-           END-PERFORM
-           DISPLAY "-------------------------------".
-       DISPLAY-WS-IND-END.
-
-       DISPLAY-WS-RAC.
-           DISPLAY "----- WS Content Race -----"
-           PERFORM VARYING ENTRY-INDEX FROM 1 BY 1
-           UNTIL ENTRY-INDEX > ENTRY-COUNT-RAC
-              DISPLAY "----- " ENTRY-INDEX " / "
-                      ENTRY-COUNT-RAC  " -----"
-              DISPLAY "RECORD ID: " RAC-RID-FRMT(ENTRY-INDEX)
-                      " DATE: " RAC-DAT-FRMT(ENTRY-INDEX)
-              DISPLAY "INA: " RAC-INA-FRMT(ENTRY-INDEX)
-              DISPLAY "White: "
-                      RAC-CAT-A-FRMT(ENTRY-INDEX)
-              DISPLAY "Asian: "
-                      RAC-CAT-B-FRMT(ENTRY-INDEX)
-              DISPLAY "Black or African American: "
-                      RAC-CAT-C-FRMT(ENTRY-INDEX)
-              DISPLAY "American Indian or Alaskan Native: "
-                      RAC-CAT-D-FRMT(ENTRY-INDEX)
-              DISPLAY "Native Hawaiian or Other Pacific Islander: "
-                      RAC-CAT-E-FRMT(ENTRY-INDEX)
-              DISPLAY "-------------------------------"
-           END-PERFORM
-           DISPLAY "-------------------------------".
-        DISPLAY-WS-RAC-END.
-
-        DISPLAY-WS-GEN.
-           DISPLAY "----- WS Content Gender -----"
-           PERFORM VARYING ENTRY-INDEX FROM 1 BY 1
-           UNTIL ENTRY-INDEX > ENTRY-COUNT-GEN
-              DISPLAY "----- " ENTRY-INDEX " / "
-                      ENTRY-COUNT-GEN  " -----"
-              DISPLAY "RECORD ID: " GEN-RID-FRMT(ENTRY-INDEX)
-                      " DATE: " GEN-DAT-FRMT(ENTRY-INDEX)
-              DISPLAY "INA: " GEN-INA-FRMT(ENTRY-INDEX)
-              DISPLAY "F: "
-                      GEN-F-FRMT(ENTRY-INDEX)
-              DISPLAY "M: "
-                      GEN-M-FRMT(ENTRY-INDEX)
-              DISPLAY "-------------------------------"
-           END-PERFORM
-           DISPLAY "-------------------------------".
-       DISPLAY-WS-GEN-END.
-
-       DISPLAY-EVERYTHING.
-           MOVE LOW-VALUES TO R-ID.
-           START UNEMPLOYMENT-CLAIMS KEY IS NOT LESS THAN R-ID
-              INVALID KEY
-                 DISPLAY "No record in the file."
-                 MOVE 'Y' TO LAST-RECORD
-              NOT INVALID KEY
-                 MOVE SPACE TO LAST-RECORD
-           END-START
-           PERFORM UNTIL LAST-RECORD EQUAL 'Y'
-              READ UNEMPLOYMENT-CLAIMS NEXT RECORD
-                 AT END
-                    MOVE 'Y' TO LAST-RECORD
-                 NOT AT END
-                    DISPLAY "--------------------"
-                    DISPLAY "Claims by age ----- "
-                    DISPLAY "ID: " R-ID " |  "
-                            "DATE: " R-DATE
-                    DISPLAY "INA: " R-AGE-INA " |  "
-                            "<= 22: "   R-AGE-CAT-A " |  "
-                            "22 - 24: " R-AGE-CAT-B " |  "
-                            "25 - 34: " R-AGE-CAT-C " |  "
-                            "35 - 44: " R-AGE-CAT-D " |  "
-                            "45 - 54: " R-AGE-CAT-E " |  "
-                            "55 - 59: " R-AGE-CAT-F " |  "
-                            "60 - 64: " R-AGE-CAT-G " |  "
-                            ">= 65: " R-AGE-CAT-H
-                    DISPLAY "--------------------"
-                    DISPLAY "Claims by ethnicity -----"
-                    DISPLAY "INA: " R-ETH-INA " |  "
-                            "Hispanic or Latino: " R-ETH-CAT-A " |  "
-                            "not Hispanic or Latino: "
-                            R-ETH-CAT-B " |  "
-                    DISPLAY "Claims by industry -----"
-                    DISPLAY "INA: " R-IND-INA " |  "
-                    DISPLAY "Claims by race -----"
-                    DISPLAY "INA: " R-RAC-INA " |  "
-                    DISPLAY "Claims by gender -----"
-                    DISPLAY "INA: " R-GEN-INA " |  "
-                            "F: " R-GEN-F " |  "
-                            "M: " R-GEN-M
-              END-READ
-           END-PERFORM
-           DISPLAY "Written: " WRITTEN-ENTRIES
-           DISPLAY "Re-written: " REWRITTEN-ENTRIES.
-       DISPLAY-EVERYTHING-END.
