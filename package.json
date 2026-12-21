@@ -10,6 +10,7 @@
         "ksds-compile-data": "bash scripts/ksds-compile-data.sh",
         "claims-populate": "bash scripts/claims-populate.sh",
         "claims-compile-data": "bash scripts/claims-compile-data.sh",
-        "claims-fresh-ds": "bash scripts/claims-fresh-ds.sh"
+        "claims-compile-program": "bash scripts/claims-compile-program.sh",
+        "claims-run": "bash scripts/claims-run.sh"
     }
 }

@@ -30,4 +30,3 @@ spinner() {
     echo "Job ID: $jobid"
     zowe zos-jobs view spool-file-by-id "$jobid" 107 > 9_CLAIMS/output.txt
     cat 9_CLAIMS/output.txt
-
