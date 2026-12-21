@@ -1,57 +1,57 @@
- REQUESTED ID: -----05012022-----
- DATA FOUND FOR RECORD ID 05012022 ---------
- -------------------------------------------
- ID: 05012022
- DATE: 05012022
- -------------------------------------------
- Claims by age -----
+ REQUESTED ID: -----09012023-----
+ DATA FOUND FOR RECORD ID 09012023 -----------------
+ ---------------------------------------------------
+ ID:   09012023
+ DATE: 09012023
+ ---------------------------------------------------
+ Claims by age -------------------------------------
  INA: 00000000
-   <= 22: 00000178
- 22 - 24: 00000450
- 25 - 34: 00002381
- 35 - 44: 00002916
- 45 - 54: 00002494
- 55 - 59: 00001339
- 60 - 64: 00001203
-   >= 65: 00000869
- -------------------------------------------
- Claims by ethnicity -----
- INA: 00002011
- Hispanic or Latino: 00000503
- not Hispanic or Latino: 00009316
- -------------------------------------------
- Claims by industry -----
-                                             INA: 00000545
-                                 Wholesale Trade: 00000487
-                      Transportation & Warehouse: 00000485
-                                    Construction: 00001133
-                             Finance & Insurance: 00000680
-                                   Manufacturing: 00001227
-            Agriculture/Forestry/Fishing/Hunting: 00000081
-                           Public Administration: 00000134
-                                       Utilities: 00000022
-                    Accomodation & Food Services: 00000921
-                                     Information: 00000246
-        Professional / Scientific / Tech Service: 00000732
-                  Real Estate & Rental & Leasing: 00000220
-   Other Services (except Public Administration): 00000249
-           Management of Companies & Enterprises: 00000081
-                            Educational Services: 00000238
-                                          Mining: 00000034
-                 Health Care & Social Assistance: 00001611
-                Arts, Entertainment & Recreation: 00000123
- Admin. & Support / Waste Mgmt. / Remedia. Serv.: 00001389
-                                    Retail Trade: 00001192
- -------------------------------------------
- Claims by race -----
-   INA: 00001604
- White: 00007007
- Asian: 00000099
- Black or African American: 00003000
-         American Indian or Alaskan Native: 00000068
- Native Hawaiian or Other Pacific Islander: 00000052
- -------------------------------------------
- Claims by gender -----
- INA: 00000018
-   F: 00006303
-   M: 00005509
+ <= 22 ............................................ 00000245
+ 22 - 24 .......................................... 00000527
+ 25 - 34 .......................................... 00003350
+ 35 - 44 .......................................... 00003822
+ 45 - 54 .......................................... 00003392
+ 55 - 59 .......................................... 00001697
+ 60 - 64 .......................................... 00001439
+ >= 65 ............................................ 00001017
+ ---------------------------------------------------
+ Claims by ethnicity -------------------------------
+ INA: 00002569
+ Hispanic or Latino ............................... 00000567
+ not Hispanic or Latino ........................... 00012353
+ ---------------------------------------------------
+ Claims by industry --------------------------------
+ INA .............................................. 00000520
+ Wholesale Trade .................................. 00000817
+ Transportation & Warehouse ....................... 00001010
+ Construction ..................................... 00000897
+ Finance & Insurance .............................. 00000864
+ Manufacturing .................................... 00001809
+ Agriculture/Forestry/Fishing/Hunting: ............ 00000077
+ Public Administration: ........................... 00000166
+ Utilities: ....................................... 00000024
+ Accomodation & Food Services: .................... 00000992
+ Information: ..................................... 00000430
+ Professional / Scientific / Tech Service: ........ 00001435
+ Real Estate & Rental & Leasing: .................. 00000283
+ Other Services (except Public Administration): ... 00000326
+ Management of Companies & Enterprises: ........... 00000136
+ Educational Services: ............................ 00000306
+ Mining: .......................................... 00000023
+ Health Care & Social Assistance: ................. 00001744
+ Arts, Entertainment & Recreation: ................ 00000149
+ Admin. & Support / Waste Mgmt. / Remedia. Serv.: . 00001957
+ Retail Trade: .................................... 00001524
+ ---------------------------------------------------
+ Claims by race ------------------------------------
+ INA .............................................. 00002291
+ White ............................................ 00009008
+ Asian: 00000163
+ Black or African American: 00003863
+ American Indian or Alaskan Native ................ 00000091
+ Native Hawaiian or Other Pacific Islander ........ 00000073
+ ---------------------------------------------------
+ Claims by gender ----------------------------------
+ INA .............................................. 00000012
+ F ................................................ 00008028
+ M ................................................ 00007449

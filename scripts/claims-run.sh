@@ -21,8 +21,11 @@ spinner() {
     rm 9_CLAIMS/output.txt
     touch 9_CLAIMS/output.txt
 
+    echo "Enter record id"
+    read rid
+
     tmp=$(mktemp)
-    zowe zos-jobs submit data-set "$JCL" --wfo --rff jobid --rft string > "$tmp" &
+    zowe zos-jobs submit data-set "$JCL" --js "RECID=$rid" --wfo --rff jobid --rft string > "$tmp" &
     spinner $!
     jobid=$(cat "$tmp")
     rm "$tmp"

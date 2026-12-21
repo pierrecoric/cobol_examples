@@ -20,7 +20,7 @@ spinner() {
 
     rm 9_CLAIMS/output.txt
     touch 9_CLAIMS/output.txt
-
+    
     tmp=$(mktemp)
     zowe zos-jobs submit data-set "$JCL" --wfo --rff jobid --rft string > "$tmp" &
     spinner $!
