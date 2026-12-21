@@ -741,6 +741,7 @@
            MOVE GEN-M-TXT TO TEMP-TXT
            CALL "TONUM" USING TEMP-TXT GEN-M-FRMT(ENTRY-COUNT-GEN).
        FORMAT-BY-GEN-TABLE-END.
+      *
       *-----------------------------------------------------------------
       *----------PARAGRAPHS TO MERGE THE DATA --------------------------
       *-----------------------------------------------------------------
