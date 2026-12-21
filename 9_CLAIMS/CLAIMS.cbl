@@ -100,8 +100,18 @@
       *
       *
       *
-           MOVE "11012022" TO Q-ID.
-           PERFORM RETURN-DATA.
+           MOVE SPACES TO Q-ID.
+           ACCEPT Q-ID
+           DISPLAY "REQUESTED ID: -----" Q-ID "-----" 
+
+           MOVE Q-ID TO R-ID
+           READ UNEMPLOYMENT-CLAIMS
+           EVALUATE WS-FS-UC
+              WHEN "00"
+                 PERFORM RETURN-DATA
+              WHEN OTHER
+                 DISPLAY "NOTHING FOUND FOR RECORD ID " R-ID
+           END-EVALUATE.
       *
       *                                Close the files and stop the run.
       *
@@ -110,8 +120,6 @@
            STOP RUN.
       *
        RETURN-DATA.
-           MOVE Q-ID TO R-ID
-           READ UNEMPLOYMENT-CLAIMS
            DISPLAY "DATA FOUND FOR RECORD ID " R-ID " ---------"
            DISPLAY "-------------------------------------------"
            DISPLAY "ID: " R-ID
@@ -119,14 +127,14 @@
            DISPLAY "-------------------------------------------"
            DISPLAY "Claims by age ----- "
            DISPLAY "INA: " R-AGE-INA
-           DISPLAY "<= 22: "   R-AGE-CAT-A
+           DISPLAY "  <= 22: "   R-AGE-CAT-A
            DISPLAY "22 - 24: " R-AGE-CAT-B
            DISPLAY "25 - 34: " R-AGE-CAT-C
            DISPLAY "35 - 44: " R-AGE-CAT-D
            DISPLAY "45 - 54: " R-AGE-CAT-E
            DISPLAY "55 - 59: " R-AGE-CAT-F
            DISPLAY "60 - 64: " R-AGE-CAT-G
-           DISPLAY ">= 65: " R-AGE-CAT-H
+           DISPLAY "  >= 65: " R-AGE-CAT-H
            DISPLAY "-------------------------------------------"
            DISPLAY "Claims by ethnicity -----"
            DISPLAY "INA: " R-ETH-INA
@@ -134,43 +142,62 @@
            DISPLAY "not Hispanic or Latino: " R-ETH-CAT-B
            DISPLAY "-------------------------------------------"
            DISPLAY "Claims by industry -----"
-           DISPLAY "INA: " R-IND-INA
-           DISPLAY "Wholesale Trade: " R-IND-CAT-A
-           DISPLAY "Transportation & Warehouse: " R-IND-CAT-B
-           DISPLAY "Construction: " R-IND-CAT-C
-           DISPLAY "Finance & Insurance: " R-IND-CAT-D
-           DISPLAY "Manufacturing: " R-IND-CAT-E
-           DISPLAY "Agriculture/Forestry/Fishing/Hunting: " R-IND-CAT-F
-           DISPLAY "Public Administration: " R-IND-CAT-G
-           DISPLAY "Utilities: " R-IND-CAT-H
-           DISPLAY "Accomodation & Food Services: " R-IND-CAT-I
-           DISPLAY "Information: " R-IND-CAT-J
-           DISPLAY "Professional / Scientific / Tech Service: "
+           DISPLAY "                                            INA: " 
+                   R-IND-INA
+           DISPLAY "                                Wholesale Trade: " 
+                   R-IND-CAT-A
+           DISPLAY "                     Transportation & Warehouse: " 
+                   R-IND-CAT-B
+           DISPLAY "                                   Construction: " 
+                   R-IND-CAT-C
+           DISPLAY "                            Finance & Insurance: " 
+                   R-IND-CAT-D
+           DISPLAY "                                  Manufacturing: " 
+                   R-IND-CAT-E
+           DISPLAY "           Agriculture/Forestry/Fishing/Hunting: " 
+                   R-IND-CAT-F
+           DISPLAY "                          Public Administration: " 
+                   R-IND-CAT-G
+           DISPLAY "                                      Utilities: " 
+                   R-IND-CAT-H
+           DISPLAY "                   Accomodation & Food Services: " 
+                   R-IND-CAT-I
+           DISPLAY "                                    Information: " 
+                   R-IND-CAT-J
+           DISPLAY "       Professional / Scientific / Tech Service: "
                    R-IND-CAT-K
-           DISPLAY "Real Estate & Rental & Leasing: " R-IND-CAT-L
-           DISPLAY "Other Services (except Public Administration): "
+           DISPLAY "                 Real Estate & Rental & Leasing: " 
+                   R-IND-CAT-L
+           DISPLAY "  Other Services (except Public Administration): "
                    R-IND-CAT-M
-           DISPLAY "Management of Companies & Enterprises: " R-IND-CAT-N
-           DISPLAY "Educational Services: " R-IND-CAT-O
-           DISPLAY "Mining: " R-IND-CAT-P
-           DISPLAY "Health Care & Social Assistance: " R-IND-CAT-Q
-           DISPLAY "Arts, Entertainment & Recreation: " R-IND-CAT-R
+           DISPLAY "          Management of Companies & Enterprises: " 
+                   R-IND-CAT-N
+           DISPLAY "                           Educational Services: " 
+                   R-IND-CAT-O
+           DISPLAY "                                         Mining: " 
+                   R-IND-CAT-P
+           DISPLAY "                Health Care & Social Assistance: " 
+                   R-IND-CAT-Q
+           DISPLAY "               Arts, Entertainment & Recreation: " 
+                   R-IND-CAT-R
            DISPLAY "Admin. & Support / Waste Mgmt. / Remedia. Serv.: "
                    R-IND-CAT-S
-           DISPLAY "Retail Trade: " R-IND-CAT-T
+           DISPLAY "                                   Retail Trade: " 
+                   R-IND-CAT-T
            DISPLAY "-------------------------------------------"
            DISPLAY "Claims by race -----"
-           DISPLAY "INA: " R-RAC-INA
+           DISPLAY "  INA: " R-RAC-INA
            DISPLAY "White: " R-RAC-CAT-A
            DISPLAY "Asian: " R-RAC-CAT-B
            DISPLAY "Black or African American: " R-RAC-CAT-C
-           DISPLAY "American Indian or Alaskan Native: " R-RAC-CAT-D
+           DISPLAY "        American Indian or Alaskan Native: " 
+                   R-RAC-CAT-D
            DISPLAY "Native Hawaiian or Other Pacific Islander: "
                    R-RAC-CAT-E
            DISPLAY "-------------------------------------------"
            DISPLAY "Claims by gender -----"
            DISPLAY "INA: " R-GEN-INA
-           DISPLAY "F: " R-GEN-F
-           DISPLAY "M: " R-GEN-M.
+           DISPLAY "  F: " R-GEN-F
+           DISPLAY "  M: " R-GEN-M.
        RETURN-DATA-END.
 
