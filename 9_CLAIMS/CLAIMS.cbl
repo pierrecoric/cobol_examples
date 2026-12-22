@@ -94,7 +94,11 @@
        01  WS-FS-UC                   PIC XX.
        01  WS-FS-OUT                  PIC XX.
        01  WS-LEN                     PIC 9(5).
-       01  WS-REPORT-OUT              PIC X(4000).
+      *
+      *                                           Using national to hold
+      *                                        the JSON data in UNICODE.
+      *
+       01  WS-REPORT-OUT              PIC N(4000) USAGE NATIONAL.
        01  Q-ID                       PIC X(8).
       *-----------------------------------------------------------------
        PROCEDURE DIVISION.
@@ -118,14 +122,14 @@
       *
            MOVE SPACES TO Q-ID.
            ACCEPT Q-ID
-           DISPLAY "REQUESTED ID: -----" Q-ID "-----" 
+           DISPLAY "REQUESTED ID: -----" Q-ID "-----"
 
            MOVE Q-ID TO R-ID
            READ UNEMPLOYMENT-CLAIMS
            EVALUATE WS-FS-UC
               WHEN "00"
                  PERFORM RETURN-DATA
-                 PERFORM WRITE-REPORT 
+                 PERFORM WRITE-REPORT
               WHEN OTHER
                  DISPLAY "NOTHING FOUND FOR RECORD ID " R-ID
            END-EVALUATE.
@@ -159,47 +163,47 @@
            DISPLAY "not Hispanic or Latino: " R-ETH-CAT-B
            DISPLAY "-------------------------------------------"
            DISPLAY "Claims by industry -----"
-           DISPLAY "                                            INA: " 
+           DISPLAY "                                            INA: "
                    R-IND-INA
-           DISPLAY "                                Wholesale Trade: " 
+           DISPLAY "                                Wholesale Trade: "
                    R-IND-CAT-A
-           DISPLAY "                     Transportation & Warehouse: " 
+           DISPLAY "                     Transportation & Warehouse: "
                    R-IND-CAT-B
-           DISPLAY "                                   Construction: " 
+           DISPLAY "                                   Construction: "
                    R-IND-CAT-C
-           DISPLAY "                            Finance & Insurance: " 
+           DISPLAY "                            Finance & Insurance: "
                    R-IND-CAT-D
-           DISPLAY "                                  Manufacturing: " 
+           DISPLAY "                                  Manufacturing: "
                    R-IND-CAT-E
-           DISPLAY "           Agriculture/Forestry/Fishing/Hunting: " 
+           DISPLAY "           Agriculture/Forestry/Fishing/Hunting: "
                    R-IND-CAT-F
-           DISPLAY "                          Public Administration: " 
+           DISPLAY "                          Public Administration: "
                    R-IND-CAT-G
-           DISPLAY "                                      Utilities: " 
+           DISPLAY "                                      Utilities: "
                    R-IND-CAT-H
-           DISPLAY "                   Accomodation & Food Services: " 
+           DISPLAY "                   Accomodation & Food Services: "
                    R-IND-CAT-I
-           DISPLAY "                                    Information: " 
+           DISPLAY "                                    Information: "
                    R-IND-CAT-J
            DISPLAY "       Professional / Scientific / Tech Service: "
                    R-IND-CAT-K
-           DISPLAY "                 Real Estate & Rental & Leasing: " 
+           DISPLAY "                 Real Estate & Rental & Leasing: "
                    R-IND-CAT-L
            DISPLAY "  Other Services (except Public Administration): "
                    R-IND-CAT-M
-           DISPLAY "          Management of Companies & Enterprises: " 
+           DISPLAY "          Management of Companies & Enterprises: "
                    R-IND-CAT-N
-           DISPLAY "                           Educational Services: " 
+           DISPLAY "                           Educational Services: "
                    R-IND-CAT-O
-           DISPLAY "                                         Mining: " 
+           DISPLAY "                                         Mining: "
                    R-IND-CAT-P
-           DISPLAY "                Health Care & Social Assistance: " 
+           DISPLAY "                Health Care & Social Assistance: "
                    R-IND-CAT-Q
-           DISPLAY "               Arts, Entertainment & Recreation: " 
+           DISPLAY "               Arts, Entertainment & Recreation: "
                    R-IND-CAT-R
            DISPLAY "Admin. & Support / Waste Mgmt. / Remedia. Serv.: "
                    R-IND-CAT-S
-           DISPLAY "                                   Retail Trade: " 
+           DISPLAY "                                   Retail Trade: "
                    R-IND-CAT-T
            DISPLAY "-------------------------------------------"
            DISPLAY "Claims by race -----"
@@ -207,7 +211,7 @@
            DISPLAY "White: " R-RAC-CAT-A
            DISPLAY "Asian: " R-RAC-CAT-B
            DISPLAY "Black or African American: " R-RAC-CAT-C
-           DISPLAY "        American Indian or Alaskan Native: " 
+           DISPLAY "        American Indian or Alaskan Native: "
                    R-RAC-CAT-D
            DISPLAY "Native Hawaiian or Other Pacific Islander: "
                    R-RAC-CAT-E
@@ -220,20 +224,81 @@
 
        WRITE-REPORT.
            JSON GENERATE WS-REPORT-OUT FROM UC-RECORD
-           COUNT IN WS-LEN 
-           NAME OF UC-RECORD IS "record"
-                   R-ID      IS "id"
-                   R-DATE    IS "date"
-           ON EXCEPTION 
+           COUNT IN WS-LEN
+      *
+      *                                          Defining the JSON file.
+      *
+           NAME OF UC-RECORD    IS "record"
+                   
+                   ALL-REC      IS "general-info"
+                   R-ID         IS "id"
+                   R-DATE       IS "date"
+
+                   AGE-REC      IS "age"
+                   R-AGE-INA    IS "ina"
+                   R-AGE-CAT-A  IS "cat-a"
+                   R-AGE-CAT-B  IS "cat-b"
+                   R-AGE-CAT-C  IS "cat-c"
+                   R-AGE-CAT-D  IS "cat-d"
+                   R-AGE-CAT-E  IS "cat-e"
+                   R-AGE-CAT-F  IS "cat-f"
+                   R-AGE-CAT-G  IS "cat-g"
+                   R-AGE-CAT-H  IS "cat-h"
+
+                   ETH-REC      IS "ethnicity"
+                   R-ETH-INA    IS "ina"
+                   R-ETH-CAT-A  IS "cat-a"
+                   R-ETH-CAT-B  IS "cat-b"
+
+                   IND-REC      IS "industry"
+                   R-IND-INA    IS "ina"
+                   R-IND-CAT-A  IS "cat-a"
+                   R-IND-CAT-B  IS "cat-b"
+                   R-IND-CAT-C  IS "cat-c"
+                   R-IND-CAT-D  IS "cat-d"
+                   R-IND-CAT-E  IS "cat-e"
+                   R-IND-CAT-F  IS "cat-f"
+                   R-IND-CAT-G  IS "cat-g"
+                   R-IND-CAT-H  IS "cat-h"
+                   R-IND-CAT-I  IS "cat-i"
+                   R-IND-CAT-J  IS "cat-j"
+                   R-IND-CAT-K  IS "cat-k"
+                   R-IND-CAT-L  IS "cat-l"
+                   R-IND-CAT-M  IS "cat-m"
+                   R-IND-CAT-N  IS "cat-n"
+                   R-IND-CAT-O  IS "cat-o"
+                   R-IND-CAT-P  IS "cat-p"
+                   R-IND-CAT-Q  IS "cat-q"
+                   R-IND-CAT-R  IS "cat-r"
+                   R-IND-CAT-S  IS "cat-s"
+                   R-IND-CAT-T  IS "cat-t"
+
+                   RAC-REC      IS "race"
+                   R-RAC-INA    IS "ina"
+                   R-RAC-CAT-A  IS "cat-a"
+                   R-RAC-CAT-B  IS "cat-b"
+                   R-RAC-CAT-C  IS "cat-c"
+                   R-RAC-CAT-D  IS "cat-d"
+                   R-RAC-CAT-E  IS "cat-e"
+
+                   GEN-REC      IS "gender"
+                   R-GEN-INA    IS "ina"
+                   R-GEN-F      IS "female"
+                   R-GEN-M      IS "male"
+                   
+           ON EXCEPTION
               DISPLAY "Error: " JSON-CODE
               MOVE 12 TO RETURN-CODE
               STOP RUN
            NOT ON EXCEPTION
               OPEN OUTPUT REPORT-OUT
+      *
+      *                                         1047 is the code page to
+      *                                 convert UNICODE back into EBCDIC
+      *
               MOVE FUNCTION DISPLAY-OF(WS-REPORT-OUT(1:WS-LEN), 1047)
               TO REPORT-OUT-LINE
               WRITE REPORT-OUT-LINE
               CLOSE REPORT-OUT
            END-JSON.
        WRITE-REPORT-END.
-

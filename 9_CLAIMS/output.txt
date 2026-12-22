@@ -1,57 +1,57 @@
- REQUESTED ID: -----05012018-----
- DATA FOUND FOR RECORD ID 05012018 ---------
+ REQUESTED ID: -----01012014-----
+ DATA FOUND FOR RECORD ID 01012014 ---------
  -------------------------------------------
- ID: 05012018
- DATE: 05012018
+ ID: 01012014
+ DATE: 01012014
  -------------------------------------------
  Claims by age -----
- INA: 00000000
-   <= 22: 00000234
- 22 - 24: 00000827
- 25 - 34: 00005315
- 35 - 44: 00005519
- 45 - 54: 00005706
- 55 - 59: 00002867
- 60 - 64: 00001898
-   >= 65: 00001204
+ INA: 00000002
+   <= 22: 00001063
+ 22 - 24: 00002963
+ 25 - 34: 00014279
+ 35 - 44: 00013606
+ 45 - 54: 00014678
+ 55 - 59: 00006468
+ 60 - 64: 00003984
+   >= 65: 00003127
  -------------------------------------------
  Claims by ethnicity -----
- INA: 00005109
- Hispanic or Latino: 00000983
- not Hispanic or Latino: 00017478
+ INA: 00008356
+ Hispanic or Latino: 00001684
+ not Hispanic or Latino: 00050130
  -------------------------------------------
  Claims by industry -----
-                                             INA: 00000910
-                                 Wholesale Trade: 00000913
-                      Transportation & Warehouse: 00000690
-                                    Construction: 00002597
-                             Finance & Insurance: 00000941
-                                   Manufacturing: 00005432
-            Agriculture/Forestry/Fishing/Hunting: 00000092
-                           Public Administration: 00000181
-                                       Utilities: 00000022
-                    Accomodation & Food Services: 00001478
-                                     Information: 00000556
-        Professional / Scientific / Tech Service: 00001220
-                  Real Estate & Rental & Leasing: 00000352
-   Other Services (except Public Administration): 00000468
-           Management of Companies & Enterprises: 00000135
-                            Educational Services: 00000372
-                                          Mining: 00000033
-                 Health Care & Social Assistance: 00002455
-                Arts, Entertainment & Recreation: 00000206
- Admin. & Support / Waste Mgmt. / Remedia. Serv.: 00002442
-                                    Retail Trade: 00002075
+                                             INA: 00002015
+                                 Wholesale Trade: 00001808
+                      Transportation & Warehouse: 00002850
+                                    Construction: 00011951
+                             Finance & Insurance: 00001580
+                                   Manufacturing: 00006104
+            Agriculture/Forestry/Fishing/Hunting: 00000582
+                           Public Administration: 00000682
+                                       Utilities: 00000076
+                    Accomodation & Food Services: 00005956
+                                     Information: 00000925
+        Professional / Scientific / Tech Service: 00001885
+                  Real Estate & Rental & Leasing: 00000897
+   Other Services (except Public Administration): 00001532
+           Management of Companies & Enterprises: 00000248
+                            Educational Services: 00000980
+                                          Mining: 00000539
+                 Health Care & Social Assistance: 00004877
+                Arts, Entertainment & Recreation: 00001825
+ Admin. & Support / Waste Mgmt. / Remedia. Serv.: 00007849
+                                    Retail Trade: 00005009
  -------------------------------------------
  Claims by race -----
-   INA: 00003822
- White: 00014110
- Asian: 00000159
- Black or African American: 00005153
-         American Indian or Alaskan Native: 00000157
- Native Hawaiian or Other Pacific Islander: 00000169
+   INA: 00019012
+ White: 00034000
+ Asian: 00000260
+ Black or African American: 00006007
+         American Indian or Alaskan Native: 00000326
+ Native Hawaiian or Other Pacific Islander: 00000565
  -------------------------------------------
  Claims by gender -----
- INA: 00000033
-   F: 00010650
-   M: 00012887
+ INA: 00000071
+   F: 00022845
+   M: 00037254
