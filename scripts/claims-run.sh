@@ -20,6 +20,8 @@ spinner() {
 
     rm 9_CLAIMS/output.txt
     touch 9_CLAIMS/output.txt
+    rm 9_CLAIMS/output.json
+    touch 9_CLAIMS/output.json
 
     echo "Enter record id"
     read rid
@@ -32,5 +34,8 @@ spinner() {
 
     echo "Job ID: $jobid"
     zowe zos-jobs view spool-file-by-id "$jobid" 103 > 9_CLAIMS/output.txt
+    zowe zos-jobs view spool-file-by-id "$jobid" 104 > 9_CLAIMS/output.json
+    python3 -m json.tool 9_CLAIMS/output.json > 9_CLAIMS/output.tmp && mv 9_CLAIMS/output.tmp 9_CLAIMS/output.json
     cat 9_CLAIMS/output.txt
+    cat 9_CLAIMS/output.json
 
