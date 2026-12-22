@@ -17,6 +17,10 @@
 //SYSOUT    DD SYSOUT=*,OUTLIM=15000
 //CEEDUMP   DD DUMMY
 //SYSUDUMP  DD DUMMY
+//REPOUT   DD SYSOUT=*
+//SYSIN     DD *
+05012022
+/*
 //***************************************************/
 // ELSE
 // ENDIF

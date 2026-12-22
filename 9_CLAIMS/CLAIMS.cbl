@@ -9,11 +9,19 @@
       *-----------------------------------------------------------------
        INPUT-OUTPUT SECTION.
        FILE-CONTROL.
+      *
+      *                          The data set containing all the claims.
+      *
            SELECT UNEMPLOYMENT-CLAIMS ASSIGN TO ALLUC
            ORGANIZATION IS INDEXED
            ACCESS MODE IS RANDOM
            RECORD KEY IS R-ID
            FILE STATUS IS WS-FS-UC.
+      *
+      *                                            The output JSON file.
+      *
+           SELECT REPORT-OUT ASSIGN TO REPOUT
+           FILE STATUS IS WS-FS-OUT.
       *
       *-----------------------------------------------------------------
        DATA DIVISION.
@@ -76,9 +84,17 @@
               10 R-GEN-F              PIC X(8).
               10 R-GEN-M              PIC X(8).
       *
+       FD REPORT-OUT RECORDING MODE V
+           RECORD IS VARYING IN SIZE FROM 1 TO 4000
+           DEPENDING ON WS-LEN.
+       01 REPORT-OUT-LINE         PIC X(4000).
+
        WORKING-STORAGE SECTION.
       *                                             file status variable
        01  WS-FS-UC                   PIC XX.
+       01  WS-FS-OUT                  PIC XX.
+       01  WS-LEN                     PIC 9(5).
+       01  WS-REPORT-OUT              PIC X(4000).
        01  Q-ID                       PIC X(8).
       *-----------------------------------------------------------------
        PROCEDURE DIVISION.
@@ -109,6 +125,7 @@
            EVALUATE WS-FS-UC
               WHEN "00"
                  PERFORM RETURN-DATA
+                 PERFORM WRITE-REPORT 
               WHEN OTHER
                  DISPLAY "NOTHING FOUND FOR RECORD ID " R-ID
            END-EVALUATE.
@@ -200,4 +217,23 @@
            DISPLAY "  F: " R-GEN-F
            DISPLAY "  M: " R-GEN-M.
        RETURN-DATA-END.
+
+       WRITE-REPORT.
+           JSON GENERATE WS-REPORT-OUT FROM UC-RECORD
+           COUNT IN WS-LEN 
+           NAME OF UC-RECORD IS "record"
+                   R-ID      IS "id"
+                   R-DATE    IS "date"
+           ON EXCEPTION 
+              DISPLAY "Error: " JSON-CODE
+              MOVE 12 TO RETURN-CODE
+              STOP RUN
+           NOT ON EXCEPTION
+              OPEN OUTPUT REPORT-OUT
+              MOVE FUNCTION DISPLAY-OF(WS-REPORT-OUT(1:WS-LEN), 1047)
+              TO REPORT-OUT-LINE
+              WRITE REPORT-OUT-LINE
+              CLOSE REPORT-OUT
+           END-JSON.
+       WRITE-REPORT-END.
 
