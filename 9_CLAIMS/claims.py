@@ -10,7 +10,6 @@ import os
 from datetime import datetime
 import matplotlib.pyplot as plt
 
-
 LABELS = {
     "age": {
         "ina": "INA", "cat-a": "Under 22", "cat-b": "22-24", "cat-c": "25-34",
@@ -85,19 +84,21 @@ def main():
     print("Unemployment claims database")
     print("Enter your record ID:")
     record_id = input()
+
     #This step runs the job and return the job id.
     job_id = run_and_get_jobid(record_id)
+
+    #Check that the job could complete.
     if job_id != 12:
         print(f'completed job {job_id}')
         spoolfile = check_spoolfile(job_id)
+        #Check that we get something out of the job (i.e. the json file contained in dd REPOUT)
         if spoolfile != None:
-            print(spoolfile)
             record = get_json(job_id, spoolfile)
             textual_output(record)
             pie_charts(record, record_id)
         else:
             print(f'report not present for {record_id}')
-        #Check the spoofiles. 104 is the one that contains the json.
     else:
         print("job could not complete")
         return
@@ -150,6 +151,8 @@ def textual_output(r):
     id = r["general-info"]["id"]
     date = datetime.strptime(r["general-info"]["date"], "%d%m%Y").date()
 
+    #populating different dictionaries using the data from the report.
+
     age = {}
     for key, value in r["age"].items():
         age[key] = int(value)
@@ -174,6 +177,8 @@ def textual_output(r):
     for key, value in r["gender"].items():
         gender[key] = int(value)
     gender_total = sum(gender.values())
+
+    #outputing the results
 
     print(f'report for id {id}')
     print(f'date: {date}')
@@ -203,6 +208,8 @@ def textual_output(r):
         print(f'{label}: {gender[key]}')
     print(f'total: {gender_total}')    
 #---------Textual output end-----------------------------------------------------------------------
+
+#---------pie charts-------------------------------------------------------------------------------
 def pie_charts(r, i):
     directory = f'9_CLAIMS/charts/{i}'
     subprocess.run(["mkdir", directory])
@@ -221,5 +228,5 @@ def pie_charts(r, i):
         fig.tight_layout()
         fig.savefig(f'{directory}/{section}.png', dpi=150, bbox_inches="tight")
         plt.close(fig)
-
+#---------pie charts end---------------------------------------------------------------------------
 main()
