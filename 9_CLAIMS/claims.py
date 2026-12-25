@@ -8,6 +8,8 @@ import json
 from dotenv import load_dotenv
 import os
 from datetime import datetime
+import matplotlib.pyplot as plt
+
 
 LABELS = {
     "age": {
@@ -92,6 +94,7 @@ def main():
             print(spoolfile)
             record = get_json(job_id, spoolfile)
             textual_output(record)
+            pie_charts(record, record_id)
         else:
             print(f'report not present for {record_id}')
         #Check the spoofiles. 104 is the one that contains the json.
@@ -147,118 +150,76 @@ def textual_output(r):
     id = r["general-info"]["id"]
     date = datetime.strptime(r["general-info"]["date"], "%d%m%Y").date()
 
-    age_ina = int(r["age"]["ina"])
-    age_cat_a = int(r["age"]["cat-a"])
-    age_cat_b = int(r["age"]["cat-b"])
-    age_cat_c = int(r["age"]["cat-c"])
-    age_cat_d = int(r["age"]["cat-d"])
-    age_cat_e = int(r["age"]["cat-e"])
-    age_cat_f = int(r["age"]["cat-f"])
-    age_cat_g = int(r["age"]["cat-g"])
-    age_cat_h = int(r["age"]["cat-h"])
-    age_total = age_ina + age_cat_a + age_cat_b + age_cat_c + age_cat_d + age_cat_e + age_cat_f + age_cat_g + age_cat_h
+    age = {}
+    for key, value in r["age"].items():
+        age[key] = int(value)
+    age_total = sum(age.values())
 
-    ethnicity_ina = int(r["ethnicity"]["ina"])
-    ethnicity_cat_a = int(r["ethnicity"]["cat-a"])
-    ethnicity_cat_b = int(r["ethnicity"]["cat-b"])
-    ethnicity_total = ethnicity_ina + ethnicity_cat_a + ethnicity_cat_b
+    ethnicity = {}
+    for key, value in r["ethnicity"].items():
+        ethnicity[key] = int(value)
+    ethnicity_total = sum(ethnicity.values())
 
-    industry_ina = int(r["industry"]["ina"])
-    industry_cat_a = int(r["industry"]["cat-a"])
-    industry_cat_b = int(r["industry"]["cat-b"])
-    industry_cat_c = int(r["industry"]["cat-c"])
-    industry_cat_d = int(r["industry"]["cat-d"])
-    industry_cat_e = int(r["industry"]["cat-e"])
-    industry_cat_f = int(r["industry"]["cat-f"])
-    industry_cat_g = int(r["industry"]["cat-g"])
-    industry_cat_h = int(r["industry"]["cat-h"])
-    industry_cat_i = int(r["industry"]["cat-i"])
-    industry_cat_j = int(r["industry"]["cat-j"])
-    industry_cat_k = int(r["industry"]["cat-k"])
-    industry_cat_l = int(r["industry"]["cat-l"])
-    industry_cat_m = int(r["industry"]["cat-m"])
-    industry_cat_n = int(r["industry"]["cat-n"])
-    industry_cat_o = int(r["industry"]["cat-o"])
-    industry_cat_p = int(r["industry"]["cat-p"])
-    industry_cat_q = int(r["industry"]["cat-q"])
-    industry_cat_r = int(r["industry"]["cat-r"])
-    industry_cat_s = int(r["industry"]["cat-s"])
-    industry_cat_t = int(r["industry"]["cat-t"])
-    industry_total = industry_ina + industry_cat_a + industry_cat_b + industry_cat_c + industry_cat_d + industry_cat_e + industry_cat_f + industry_cat_g + industry_cat_h + industry_cat_i + industry_cat_j + industry_cat_k + industry_cat_l + industry_cat_m + industry_cat_n + industry_cat_o + industry_cat_p + industry_cat_q + industry_cat_r + industry_cat_s + industry_cat_t
+    industry = {}
+    for key, value in r["industry"].items():
+        industry[key] = int(value)
+    industry_total = sum(industry.values())
 
-    race_ina = int(r["race"]["ina"])
-    race_cat_a = int(r["race"]["cat-a"])
-    race_cat_b = int(r["race"]["cat-b"])
-    race_cat_c = int(r["race"]["cat-c"])
-    race_cat_d = int(r["race"]["cat-d"])
-    race_cat_e = int(r["race"]["cat-e"])
-    race_total = race_ina + race_cat_a + race_cat_b + race_cat_c + race_cat_d + race_cat_e
-
-    gender_ina = int(r["gender"]["ina"])
-    gender_f = int(r["gender"]["female"])
-    gender_m = int(r["gender"]["male"])
-    gender_total = gender_ina + gender_f + gender_m 
-
-    print(r)
+    race = {}
+    for key, value in r["race"].items():
+        race[key] = int(value)
+    race_total = sum(race.values())
+    
+    gender = {}
+    for key, value in r["gender"].items():
+        gender[key] = int(value)
+    gender_total = sum(gender.values())
 
     print(f'report for id {id}')
     print(f'date: {date}')
     print("--------------------------------------------------")
     print("AGE")
-    print(f'INA: {age_ina}')
-    print(f'less then 22: {age_cat_a}')
-    print(f'22 - 24: {age_cat_b}')
-    print(f'25 - 34: {age_cat_c}')
-    print(f'35 - 44: {age_cat_d}')
-    print(f'45 - 54: {age_cat_e}')
-    print(f'55 - 59: {age_cat_f}')
-    print(f'60 - 64: {age_cat_g}')
-    print(f'greater than 65: {age_cat_h}')
+    for key, label in LABELS["age"].items():
+        print(f'{label}: {age[key]}')
     print(f'total: {age_total}')
     print("--------------------------------------------------")
     print("ETHNICITY")
-    print(f'INA: {ethnicity_ina}')
-    print(f'Hispanic or Latino: {ethnicity_cat_a}')
-    print(f'not Hispanic or Latino: {ethnicity_cat_b}')
+    for key, label in LABELS["ethnicity"].items():
+        print(f'{label}: {ethnicity[key]}')
     print(f'total: {ethnicity_total}')
     print("--------------------------------------------------")
     print("INDUSTRY")
-    print(f'INA: {industry_ina}')
-    print(f'Wholesale Trade: {industry_cat_a}')
-    print(f'Transportation & Warehouse: {industry_cat_b}')
-    print(f'Construction: {industry_cat_c}')
-    print(f'Finance & Insurance: {industry_cat_d}')
-    print(f'Manufacturing: {industry_cat_e}')
-    print(f'Agriculture / Forestry / Fishing / Hunting: {industry_cat_f}')
-    print(f'Public Administration: {industry_cat_g}')
-    print(f'Utilities: {industry_cat_h}')
-    print(f'Accomodation & Food Services: {industry_cat_i}')
-    print(f'Information: {industry_cat_j}')
-    print(f'Professional / Scientific / Tech Service: {industry_cat_k}')
-    print(f'Real Estate & Rental & Leasing: {industry_cat_l}')
-    print(f'Other Services (except Public Administration): {industry_cat_m}')
-    print(f'Management of Companies & Enterprises: {industry_cat_n}')
-    print(f'Educational Services: {industry_cat_o}')
-    print(f'Mining: {industry_cat_p}')
-    print(f'Health Care & Social Assistance: {industry_cat_q}')
-    print(f'Arts, Entertainment & Recreation: {industry_cat_r}')
-    print(f'Admin. & Support / Waste Mgmt. / Remedia. Serv.: {industry_cat_s}')
-    print(f'Retail Trade: {industry_cat_t}')
+    for key, label in LABELS["industry"].items():
+        print(f'{label}: {industry[key]}')
     print(f'total: {industry_total}')
     print("--------------------------------------------------")
     print("RACE")
-    print(f'INA: {race_ina}')
-    print(f'White: {race_cat_a}')
-    print(f'Asian: {race_cat_b}')
-    print(f'Black or African American: {race_cat_c}')
-    print(f'American Indian or Alaskan Native: {race_cat_d}')
-    print(f'Native Hawaiian or Other Pacific Islander: {race_cat_e}')
+    for key, label in LABELS["race"].items():
+        print(f'{label}: {race[key]}')
     print(f'total: {race_total}')
     print("--------------------------------------------------")
     print("GENDER")
-    print(f'INA: {gender_ina}')
-    print(f'female: {gender_f}')
-    print(f'male: {gender_m}')
+    for key, label in LABELS["gender"].items():
+        print(f'{label}: {gender[key]}')
     print(f'total: {gender_total}')    
 #---------Textual output end-----------------------------------------------------------------------
+def pie_charts(r, i):
+    directory = f'9_CLAIMS/charts/{i}'
+    subprocess.run(["mkdir", directory])
+    for section, labels in LABELS.items():
+        values = [int(r[section][key]) for key in labels]
+        total = sum(values)
+        if total == 0:
+            continue
+
+        legend = [f"{name}: {v / total:.1%}" for name, v in zip(labels.values(), values)]
+
+        fig, ax = plt.subplots(figsize=(11, 7))
+        wedges, _ = ax.pie(values, colors=plt.cm.tab20.colors, startangle=90)
+        ax.legend(wedges, legend, loc="center left", bbox_to_anchor=(1, 0.5))
+        ax.set_title(section.title())
+        fig.tight_layout()
+        fig.savefig(f'{directory}/{section}.png', dpi=150, bbox_inches="tight")
+        plt.close(fig)
+
 main()
