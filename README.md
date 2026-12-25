@@ -39,3 +39,12 @@ Examples of different conditional expressions. Relative to chapter 8 of the cour
 [COVID](https://github.com/pierrecoric/cobol_examples/tree/main/8_COVID)
 My answer to the covid report challenge. 
 There is also a script to run the job and export the output to a text file. (npm run covid)
+
+## 9. CLAIMS
+[CLAIMS](https://github.com/pierrecoric/cobol_examples/tree/main/9_CLAIMS)
+My proposal for the unemployment claims challenge.
+Different scripts to run the fetch the data, compile the main program, run it with different ID's, create a python environment, run a python script to call the program and output visualisation of the data.
+
+## 10. KSDS
+[KSDS](https://github.com/pierrecoric/cobol_examples/tree/main/10_KSDS)
+A test to understand how to create, populate and querry VSAM memory.
