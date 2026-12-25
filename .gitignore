@@ -3,4 +3,4 @@ zapp.yaml
 .venv
 zowe.config.json
 .DS_Store
-9_CLAIMS.charts/
+9_CLAIMS/charts/
