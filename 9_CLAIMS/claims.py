@@ -48,20 +48,63 @@ class Spinner:
 
 load_dotenv()
 user = os.getenv("ZOWE_USER")
-print(user)
 json_source = "output.json"
 
+#---------Main function----------------------------------------------------------------------------
 def main():
     #Prompt user for ID
     print("Unemployment claims database")
     print("Enter your record ID:")
-    id = input()
+    record_id = input()
+    #This step runs the job and return the job id.
+    job_id = run_and_get_jobid(record_id)
+    if job_id != 12:
+        print(f'completed job {job_id}')
+        spoolfile = check_spoolfile(job_id)
+        if spoolfile != None:
+            print(spoolfile)
+        else:
+            print(f'report not present for {record_id}')
+        #Check the spoofiles. 104 is the one that contains the json.
+    else:
+        print("job could not complete")
+        return
 
-    print(f"Fetching data for {id}")
-    with Spinner("fetching data"):
-        result = subprocess.run(["zowe", "zos-jobs", "submit", "data-set", f'{user}.JCL(CLAIMSQ)', "--js", f'RECID={id}', "--wfo", "--rfj"], capture_output=True)
-        print(result)
-    
+#---------Main function end------------------------------------------------------------------------
 
+#---------Run the job and get the jobid------------------------------------------------------------
+def run_and_get_jobid(i):
+    with Spinner(f'Fetching data for {i} '):
+        result = subprocess.run(["zowe", "zos-jobs", "submit", "data-set", f'{user}.JCL(CLAIMSQ)', "--js", f'RECID={i}', "--wfo", "--rfj"], capture_output=True)
+        response = json.loads(result.stdout)
+        if response["success"]:
+            job = response["data"]
+            jobid = job["jobid"]
+            return jobid            
+        else:
+            print(f'error while running the program: {response["stderr"]}')
+            return 12
+#---------Run the job and get the jobid end--------------------------------------------------------
+
+#---------Check that repout is among the output----------------------------------------------------
+def check_spoolfile(j):
+    with Spinner(f'Checking output of job {j} '):
+        result = subprocess.run(["zowe", "zos-jobs", "list", "spool-files-by-jobid", j, "--rfj"], capture_output=True)
+        response = json.loads(result.stdout)
+        if response["success"]:
+            spool_files = response["data"]
+            report = None
+            for f in spool_files:
+                if f["ddname"] == "REPOUT":
+                    report = f
+                    break
+            if report == None:
+                return
+            else:
+                return report["id"]
+        else:
+            print(f'error while cheking the output: {response["stderr"]}')
+
+#---------Check that repout is among the output end------------------------------------------------
 
 main()
