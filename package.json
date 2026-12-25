@@ -11,6 +11,8 @@
         "claims-populate": "bash scripts/claims-populate.sh",
         "claims-compile-data": "bash scripts/claims-compile-data.sh",
         "claims-compile-program": "bash scripts/claims-compile-program.sh",
-        "claims-run": "bash scripts/claims-run.sh"
+        "claims-run": "bash scripts/claims-run.sh",
+        "create-environment": "bash scripts/create-environment.sh",
+        "viz": "bash scripts/viz.sh" 
     }
 }
